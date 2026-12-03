@@ -81,7 +81,8 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
 .market div { display: grid; gap: .3rem; align-content: start; min-width: 0; }
 .market b { font-family: var(--display); font-size: 1.9rem; font-weight: 900; line-height: 1; color: var(--field); font-variant-numeric: tabular-nums; }
 .market span { font-size: .9rem; color: var(--muted); }
-@media (max-width: 640px) { .market { grid-template-columns: 1fr; } }
+.market.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .market, .market.two-up { grid-template-columns: 1fr; } }
 
 /* Play cards */
 .plays { display: grid; gap: 1.25rem; }
@@ -169,129 +170,71 @@ body:not(.editing) [data-rid].removed { display: none !important; }
 <body>
 
 <div class="wrap">
-
   <header class="hero">
-    <p class="eyebrow">Prepared for Alicia Zubikowski, Ryan Clark, Channing Crowder &amp; Fred Taylor</p>
-    <h1>Six new ad revenue plays for <span class="mark">The Pivot</span></h1>
-    <p class="lede">The Pivot has a Netflix license, a live NFL Films show and fresh investment from Howard Schultz. Each of those makes the show easier to sell to advertisers. Here is where I think the next ad dollars are, and how I would go get them.</p>
+    <p class="eyebrow">Prepared by Kevin Weber</p>
+    <h1>New ad revenue plays for <span class="mark">The Pivot</span></h1>
+    <p class="lede">The Pivot has a Netflix license, a live NFL Films show and new investment. Each of those makes the show easier to sell to advertisers. Here is where I think the new ad dollars are.</p>
     <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span></p>
   </header>
-
   <div class="stats" role="list">
-    <div class="stat" role="listitem"><b>$50M+</b><span>Show valuation before Pivot Sports and Netflix, per Alicia Zubikowski</span></div>
-    <div class="stat" role="listitem"><b>Mid-7</b><span>Figure value of the Netflix video license, two years plus an option</span></div>
-    <div class="stat" role="listitem"><b>~500K</b><span>YouTube views for the Pivot Sports debut in about a day</span></div>
-    <div class="stat" role="listitem"><b>1.2M</b><span>YouTube subscribers and 311M lifetime views, July 2025</span></div>
+    <div class="stat" role="listitem"><b>$50M+</b><span>Valuation</span></div>
+    <div class="stat" role="listitem"><b>Mid-7</b><span>Figure value of the Netflix video license</span></div>
+    <div class="stat" role="listitem"><b>~500K</b><span>YouTube views for The Pivot Podcast debut</span></div>
+    <div class="stat" role="listitem"><b>1.2M</b><span>YouTube subscribers and 311M lifetime views</span></div>
   </div>
-
   <section aria-labelledby="where">
     <p class="eyebrow">Where the business stands</p>
-    <h2 id="where">Independent, and selling more than ever</h2>
+    <h2 id="where">Independent and growing</h2>
     <ol class="timeline">
-      <li><time>Sep 14, 2026</time><span>The Pivot Sports launches as a weekly live studio show with NFL Films, streamed on The Pivot's YouTube channel.</span></li>
-      <li><time>Sep 22, 2026</time><span>Howard Schultz invests in Pivot25 and joins as a strategic partner.</span></li>
-      <li><time>Fall 2026</time><span>Pivot Sports adds a Friday episode, and Pivot25 extends its NFL Films partnership for multiple years.</span></li>
+      <li><time>Sep 14, 2026</time><span>The Pivot Sports launches as a weekly live studio show with NFL Films, streamed on The Pivot's YouTube channel</span></li>
+      <li><time>Sep 22, 2026</time><span>Howard Schultz invests in Pivot25 and joins as a strategic partner</span></li>
+      <li><time>Fall 2026</time><span>Pivot Sports adds a Friday episode, and Pivot25 extends its NFL Films partnership for multiple years</span></li>
     </ol>
-    <p>In about three months The Pivot added a live NFL Films show, a second weekly episode and a major investor, on top of the audio podcast, the YouTube and clips channels and the Netflix window. Each one is a separate thing an advertiser can buy.</p>
+    <p>The Pivot Podcast added an NFL Films show, a major investor, an audio podcast, YouTube content, clips on social, and the Netflix deal. Each one is a separate thing an advertiser can buy, or bundled into one deal.</p>
   </section>
-
   <section aria-labelledby="market">
     <p class="eyebrow">The market</p>
     <h2 id="market">Advertisers are following podcasts to video</h2>
-    <div class="market">
-      <div><b>$2.86B</b><span>US podcast ad revenue in 2025, up 17.6% from 2024 (IAB and PwC)</span></div>
-      <div><b>700M hrs</b><span>Podcasts watched on YouTube on TV screens in one month of late 2025, almost double the year before</span></div>
-      <div><b>$25–40</b><span>Typical CPM for host-read sponsorships on individual shows</span></div>
+    <div class="market two-up">
+      <div><b>700M hrs</b><span>Podcasts watched on YouTube on TV in one month of late 2025</span></div>
+      <div><b>$25–40</b><span>Typical CPM for host read sponsorships on individual shows</span></div>
     </div>
     <p>Buyers now treat top video podcasts as premium inventory, closer to TV than to audio. The Pivot already has the TV signals: NFL Films production, a live weekly slot and a Netflix deal.</p>
   </section>
-
   <section aria-labelledby="plays">
     <p class="eyebrow">The opportunities</p>
-    <h2 id="plays">Six plays I would run</h2>
+    <h2 id="plays">A few ideas for new ad revenue</h2>
     <div class="plays">
-
-      <article class="play">
-        <header><h3>Sell Pivot Sports as an NFL-season franchise</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>Package the live show the way TV sells a studio show: one title sponsor for the season, plus presenting sponsors for repeat segments like the film breakdown, the touchscreen analysis and the new Friday preview.</dd>
-          <dt>Why now</dt><dd>It is live, it runs twice a week in season and NFL Films is in the credits. That is the kind of schedule and production brands pay a premium for.</dd>
-          <dt>Who buys it</dt><dd>Auto, insurance, wireless carriers, quick-service restaurants, sports apparel and footwear.</dd>
-          <dt>First move</dt><dd>Build a one-page season rate card with three tiers and pitch it to brands already spending on NFL studio shows.</dd>
-        </dl>
-      </article>
-
       <article class="play">
         <header><h3>Build a sponsored series around the real conversations</h3></header>
         <dl>
-          <dt>The idea</dt><dd>The Pivot's best-known episodes are the honest ones: addiction, mental health, losing a parent, life after football. Give that work its own recurring series with one partner who fits the mission.</dd>
-          <dt>Why now</dt><dd>Health and wellness brands want to be near trusted, emotional content, and few sports shows can offer it without it feeling forced.</dd>
+          <dt>The idea</dt><dd>The Pivot does a great job addressing issues like addiction, mental health, and life after football. Give that work its own recurring series with one partner who fits the mission. Ex: Jordan Poyer episode</dd>
+          <dt>Why now</dt><dd>Health and wellness brands want to be near trusted content, and few sports shows can offer it without it feeling forced.</dd>
           <dt>Who buys it</dt><dd>Mental health and therapy apps, telehealth, health insurers, men's health brands.</dd>
-          <dt>Protect it</dt><dd>Keep alcohol and betting ads away from these episodes. A clear brand-safety policy protects the guests' trust, and it also makes the inventory worth more to the right buyers.</dd>
+          <dt>Protect it</dt><dd>Keep alcohol and betting ads away from these episodes.</dd>
         </dl>
       </article>
-
-      <article class="play">
-        <header><h3>Sell YouTube as TV</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>Pitch the full-length YouTube episodes as connected-TV inventory and go after TV budgets, not just podcast budgets.</dd>
-          <dt>Why now</dt><dd>More podcast viewing is happening on living-room screens every year, and the Netflix license proves the show works in a TV setting. The license is non-exclusive, so YouTube and audio ad inventory keeps running.</dd>
-          <dt>Who buys it</dt><dd>National brands with CTV and upfront budgets, through their agencies.</dd>
-          <dt>First move</dt><dd>Pull audience data by device and show agencies what share of viewing happens on TVs.</dd>
-        </dl>
-      </article>
-
       <article class="play">
         <header><h3>Turn the clips into their own product</h3></header>
         <dl>
-          <dt>The idea</dt><dd>The Pivot Podcast Clips channel has about 121K subscribers and 51.8M views across roughly 740 videos. Package clips and Shorts into branded series, such as a sponsored "best moments of the week", and sell them with the main show or on their own.</dd>
-          <dt>Why now</dt><dd>Clips reach younger viewers who may never watch a two-hour episode, and brands are buying short-form creator content at scale.</dd>
-          <dt>Who buys it</dt><dd>Gaming, energy drinks, sports apparel, streaming services.</dd>
-          <dt>First move</dt><dd>Add a clips add-on to every full-show deal so the sponsor's message travels further.</dd>
+          <dt>The idea</dt><dd>Package clips and shorts into branded series, like a sponsored "best moments of the week", and sell them with the main show or on their own.</dd>
+          <dt>Why now</dt><dd>Clips reach younger viewers who may never watch a two hour episode, and brands are buying short form creator content at scale.</dd>
+          <dt>Who buys it</dt><dd>Gaming, energy drinks, sports apparel, streaming services. Make sure the brands align with the clips message (ex: BetterHelp sponsoring clips from the Jordan Poyer Podcast)</dd>
+          <dt>First move</dt><dd>Add a clips add on to every full show deal so the sponsor's message travels further, or package these clips and sell to new sponsors. Idea below!</dd>
         </dl>
       </article>
-
       <article class="play edge">
         <span class="tag">Where my background helps</span>
         <header><h3>Sponsor moments powered by live sports data</h3></header>
         <dl>
-          <dt>The idea</dt><dd>Use real-time NFL stats on the touchscreen to create segments a brand can own, like a sponsored "stat of the week" or a data-backed play of the game.</dd>
+          <dt>The idea</dt><dd>Use real time NFL stats on the touchscreen to create segments a brand can own, like a sponsored "stat of the week" or a data backed play of the game.</dd>
           <dt>Why now</dt><dd>Pivot Sports already breaks down film on a touchscreen. Adding live data makes those moments more specific, easier to repeat each week and easier to sell.</dd>
-          <dt>Who buys it</dt><dd>Fantasy platforms, financial services, tech and telecom brands that like data stories.</dd>
+          <dt>Who buys it</dt><dd>Fantasy platforms, financial services, tech and telecom. Brands that like data stories.</dd>
           <dt>Why me</dt><dd>I have spent five years at Genius Sports, where sports data and advertising meet. I know how these integrations are built and sold.</dd>
         </dl>
       </article>
-
-      <article class="play edge">
-        <span class="tag">Where my relationships help</span>
-        <header><h3>Open new categories and the agencies that buy them</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>Most big ad budgets are planned and bought by media agencies, not by brands directly. Get The Pivot onto agency plans as a regular line item, and bring in categories that don't advertise on the show today.</dd>
-          <dt>Why now</dt><dd>Netflix, NFL Films and a live weekly show give agency buyers the scale and production quality they need to approve a show for their clients. Agencies are also moving more money into video podcasts and creators.</dd>
-          <dt>New categories</dt><dd>
-            <ul>
-              <li><b>Financial services and fintech:</b> banks, credit cards, investing apps and financial literacy, a natural fit for life after football.</li>
-              <li><b>Health and telehealth:</b> mental health apps, men's health, health insurers, tied to the honest conversations the show is known for.</li>
-              <li><b>Autos and EVs:</b> NFL-season buyers that want an engaged male audience.</li>
-              <li><b>Tech and AI:</b> phones, laptops, AI assistants and B2B software reaching business-minded fans.</li>
-              <li><b>Grooming, style and travel:</b> premium brands that fit the hosts' personalities.</li>
-            </ul>
-          </dd>
-          <dt>The agencies</dt><dd>The holding companies (Omnicom, WPP, Publicis, Dentsu, Havas) control most national TV and video budgets. Independent agencies like Horizon Media, Canvas Worldwide, PMG and Tinuiti move faster and often test new formats first. Many agencies and brands also run multicultural media programs with set-aside budgets. If The Pivot qualifies, that is another way in.</dd>
-          <dt>How they buy</dt><dd>
-            <div class="buy">
-              <div><b>Season sponsorship</b><p>A direct deal for host reads and a title or segment sponsorship across the NFL season, written into the client's annual plan.</p></div>
-              <div><b>Upfront commitment</b><p>A guaranteed number of video views across YouTube, audio and clips, bought in the spring for the next season alongside TV and streaming.</p></div>
-              <div><b>Custom content</b><p>Branded segments or a short series built with the agency's content team, such as a sponsored life-after-football episode for a financial brand.</p></div>
-            </div>
-          </dd>
-          <dt>Why me</dt><dd>I have spent five years selling sports media to brands and agencies at Genius Sports. I know how agency buyers plan, what they ask for, and how to get a show onto a buy.</dd>
-        </dl>
-      </article>
-
     </div>
   </section>
-
   <section aria-labelledby="me">
     <p class="eyebrow">About me</p>
     <h2 id="me">Why I made this</h2>
@@ -305,14 +248,11 @@ body:not(.editing) [data-rid].removed { display: none !important; }
         </ul>
       </div>
       <div>
-        <h3>Why The Pivot</h3>
-        <p>I believe athlete-led media is changing sports for the better. When players talk openly about addiction, mental health and who they are beyond the game, fans get something traditional outlets can't give them. The Pivot does that better than anyone, and I want to help it reach more people and earn more from it.</p>
+        <p>I believe athlete led media is changing sports media for the better. I love the stories you tell around sports in the film room, but also the real talks you have on the podcast with guests. It would be a dream to work for your company and get involved in that culture.</p>
       </div>
     </div>
   </section>
-
   <div class="ask">
-    <h2>Can we talk for 15 minutes?</h2>
     <p>I would love to walk you through this and hear what you are seeing from advertisers. Even a quick reply would mean a lot.</p>
     <div class="contact">
       <span>Kevin Weber</span>
@@ -320,13 +260,7 @@ body:not(.editing) [data-rid].removed { display: none !important; }
       <button type="button" id="copy">Copy number</button>
     </div>
   </div>
-
-  <p class="fine footer">Independent analysis based on public reporting. Not affiliated with The Pivot or Pivot25 Productions. Figures have not been verified with the company.</p>
-
 </div>
-
-
-
 <script>
 (function () {
 
