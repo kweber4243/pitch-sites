@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Deestroying Revenue Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700&family=Space+Mono:wght@700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;600;700&amp;family=Space+Mono:wght@700&amp;display=swap">
 <style>
 :root {
   --bg: #f6f6f4;
@@ -142,71 +142,34 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
 .footer { margin-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) { .ask button { transition: transform .15s ease; } .ask button:hover { transform: translateY(-1px); } }
 
-/* Edit mode: only shown when the link ends in #edit */
-.editbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 2px solid var(--accent); box-shadow: 0 -6px 20px rgba(0,0,0,.12);
-  padding: .7rem max(16px, env(safe-area-inset-right, 0px)) calc(.7rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.editbar-inner { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-.editbar-status { flex: 1 1 14rem; min-width: 0; font-size: .85rem; color: var(--muted); }
-.editbar-status b { color: var(--ink); }
-.editbar button { font: 600 .85rem var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: .5rem .75rem; cursor: pointer; }
-.editbar button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.editbar button.danger { color: #b3261e; }
-body.editing { padding-bottom: 9rem; }
-body.editing [data-eid] { outline: 1px dashed var(--line); outline-offset: 3px; cursor: text; }
-body.editing [data-eid]:hover { outline-color: var(--accent); }
-body.editing [data-eid]:focus { outline: 2px solid var(--accent); }
-[data-eid].changed { background: var(--note-bg); }
-.editfab { position: fixed; z-index: 19; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  font: 600 .8rem var(--body); background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .85rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.10); }
-.editfab:hover { color: var(--ink); border-color: var(--accent); }
-.delbox { display: none; position: absolute; top: 6px; right: 6px; z-index: 5; font: 600 .72rem var(--body); background: var(--surface); color: #b3261e; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; cursor: pointer; }
-.delbox:hover { border-color: #b3261e; }
-body.editing [data-rid] { position: relative; }
-body.editing .delbox { display: inline-block; }
-body.editing [data-rid].removed { opacity: .4; outline: 1px dashed #b3261e; outline-offset: 3px; }
-body:not(.editing) [data-rid].removed { display: none !important; }
-.perks { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .perks { grid-template-columns: 1fr; } }
 .perks div { background: var(--surface); }
 </style>
 </head>
 <body>
-
 <div class="wrap">
   <header class="hero">
     <p class="eyebrow">Prepared by Kevin Weber</p>
     <h1>New ad revenue plays for <span class="mark">Deestroying</span></h1>
-    <p class="lede">You turned a YouTube channel the NCAA tried to shut down into 6.5M subscribers and a pro football career. Brands want in. An in-house partnerships lead could turn that demand into bigger, longer deals that you own.</p>
+    <p class="lede">Brands want in. An in house partnerships lead could turn deals into bigger, longer deals that you own. Also, open new doors for you.</p>
     <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span></p>
   </header>
   <div class="stats" role="list">
     <div class="stat" role="listitem"><b>6.5M</b><span>YouTube subscribers, late 2026</span></div>
     <div class="stat" role="listitem"><b>1.3B+</b><span>Lifetime YouTube views</span></div>
-    <div class="stat" role="listitem"><b>Pro</b><span>Kicker for the San Antonio Brahmas, UFL</span></div>
-    <div class="stat" role="listitem"><b>2017</b><span>The year you chose YouTube over the NCAA</span></div>
+    
+    
   </div>
   <section aria-labelledby="inhouse">
-    <p class="eyebrow">Why bring partnerships in-house</p>
+    <p class="eyebrow">ideas FOR partnerships in house</p>
     <h2 id="inhouse">What an internal sales lead adds</h2>
     <div class="buy perks">
-      <div><b>One person focused on you</b><p>Agencies juggle hundreds of clients. An in-house lead works only on Deestroying, every day, and can pitch brands before they come to you.</p></div>
-      <div><b>Keep more of every deal</b><p>Agency commissions often run 10–20% per deal. An in-house lead pays for themselves by growing deal size and renewals.</p></div>
-      <div><b>One-off posts become packages</b><p>Turn single videos into season sponsorships and multi-video deals, with the reporting brands need to renew.</p></div>
-      <div><b>You own the relationships</b><p>Brand contacts, rates and results stay with your company, not with an agent.</p></div>
-      <div><b>Sell what agencies don't</b><p>Series sponsorships, your NIL athlete network, live events and media agency buys.</p></div>
-      <div><b>Works alongside CAA</b><p>Your agents keep doing what they do best. The in-house lead adds a second engine for revenue.</p></div>
+      <div><b>One person focused on you</b><p>&nbsp;An in house lead works only on Deestroying, every day, and can pitch brands before they come to you. Or get conversations going quickly when you are interested in a brand.</p></div>
+      <div><b>Keep more of every deal</b><p>Avoid agency commissions when you can.</p></div>
+      <div><b>One-off posts become packages</b><p>Turn single videos into season sponsorships and multi video deals, with the reporting brands need to renew.</p></div>
+      <div><b>Open doors to big agencies</b><p>Get in front of the big marketing agencies, independent agencies and social media buying agencies that hold large budgets. Ideas below!</p></div>
     </div>
-  </section>
-  <section aria-labelledby="where">
-    <p class="eyebrow">Where the business stands</p>
-    <h2 id="where">From banned to pro</h2>
-    <ol class="timeline">
-      <li><time>2017</time><span>The NCAA ends your kicking career at UCF for making money on YouTube, and you choose YouTube</span></li>
-      <li><time>2023</time><span>You become an Accelerator Active Energy brand ambassador and build a team of NIL athletes for the brand</span></li>
-      <li><time>2024</time><span>You sign with the San Antonio Brahmas and document the pro journey in "Project NFL"</span></li>
-      <li><time>2024</time><span>You fracture your neck in a UFL game, come back, and the Brahmas re-sign you</span></li>
-      <li><time>Today</time><span>CAA represents you, and the channel is near 6.5M subscribers</span></li>
-    </ol>
-    <p>You have a story fans root for, a pro season every spring, a network of college athletes and an audience brands can't reach on TV. Each one is something a sponsor can buy, on its own or bundled into one deal.</p>
   </section>
   <section aria-labelledby="market">
     <p class="eyebrow">The market</p>
@@ -215,64 +178,47 @@ body:not(.editing) [data-rid].removed { display: none !important; }
       <div><b>$37B</b><span>US creator ad spend in 2025, up 26% from 2024 (IAB)</span></div>
       <div><b>48%</b><span>Of creator ad buyers now call creators a "must buy" (IAB)</span></div>
     </div>
-    <p>Creator budgets are growing about four times faster than the rest of media. The creators who win the biggest share are the ones with someone selling for them full time.</p>
+    <p>Creator budgets are growing about four times faster than the rest of media.</p>
   </section>
   <section aria-labelledby="plays">
     <p class="eyebrow">The opportunities</p>
     <h2 id="plays">A few ideas for new ad revenue</h2>
     <div class="plays">
-      <article class="play">
-        <header><h3>Sell "Project NFL" as a season</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>Sign one title sponsor for your pro football journey: training camp, game days, the comeback story. Add presenting sponsors for repeat segments like kick challenges and game-day vlogs.</dd>
-          <dt>Why now</dt><dd>Your neck injury and comeback made the story bigger. Fans follow a season, and brands pay more for a season than for one video.</dd>
-          <dt>Who buys it</dt><dd>Sports drinks, cleats and training gear, recovery and health brands, auto, quick-service restaurants.</dd>
-          <dt>First move</dt><dd>Build a one-page season package before the next UFL season and take it to brands that already sponsor football creators.</dd>
-        </dl>
-      </article>
-      <article class="play">
-        <header><h3>Turn your NIL athlete team into a product</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>You already built a team of college athletes for Accelerator. Package that network so a brand can buy you plus 10–20 college athletes in one deal.</dd>
-          <dt>Why now</dt><dd>Brands want NIL but don't want to sign athletes one by one. You can be the easy button.</dd>
-          <dt>Who buys it</dt><dd>Energy and sports drinks, apparel, gaming, student banking and phone plans, campus food delivery.</dd>
-          <dt>First move</dt><dd>Turn the Accelerator results into a case study and pitch the package to two brands in the same categories.</dd>
-        </dl>
-      </article>
       <article class="play edge">
-        <span class="tag">Where my background helps</span>
-        <header><h3>Sponsor moments powered by live sports data</h3></header>
+        <span class="tag">The big idea · Where my relationships help</span>
+        <header><h3>one package agencies can buy</h3></header>
         <dl>
-          <dt>The idea</dt><dd>Use real game data to create a weekly sponsored series, like "Can Dee make Sunday's game-winner?": you recreate the biggest real kicks of the week from the same distance.</dd>
-          <dt>Why now</dt><dd>Kicking challenges are already your thing. Tying them to real games makes them timely every week and easy to sell as a season.</dd>
-          <dt>Who buys it</dt><dd>Fantasy platforms, telecom, tech, sports drinks. Keep betting brands out, since much of your audience is young.</dd>
-          <dt>Why me</dt><dd>I have spent five years at Genius Sports, where sports data and advertising meet. I know how these integrations are built and sold.</dd>
-        </dl>
-      </article>
-      <article class="play edge">
-        <span class="tag">Where my relationships help</span>
-        <header><h3>Open revenue from marketing agencies</h3></header>
-        <dl>
-          <dt>The idea</dt><dd>Most big ad budgets are planned and bought by media agencies. Get Deestroying onto agency plans, not just brand-by-brand deals.</dd>
-          <dt>Why now</dt><dd>Agencies are moving more money into creators, video and social clips, and you have the scale they need.</dd>
-          <dt>New categories</dt><dd>
-            <ul>
-              <li>Financial services and fintech</li>
-              <li>Health and wellness</li>
-              <li>Autos and EVs</li>
-              <li>Tech and gaming</li>
-              <li>Grooming and style</li>
-            </ul>
-          </dd>
-          <dt>The agencies</dt><dd>The holding companies (Omnicom, WPP, Publicis) who control big national video budgets. Independent agencies like Horizon Media, Canvas Worldwide, PMG and Tinuiti move faster and often test new formats first. Paid social agencies for Shorts and clips packages.</dd>
+          <dt>The idea</dt><dd>Get independent agencies and social media buying agencies to move part of their clients' social budgets straight onto your channels. One annual package covers everywhere your audience watches. This could be a branded series on YouTube, clipped across all your socials, and TV through a Deestroying channel (next idea).</dd>
+          <dt>Why now</dt><dd>Agencies are moving more money into creators every year. Paid social budgets are much bigger than creator budgets.</dd>
+          <dt>Example</dt><dd>An independent agency like PMG has a sports drink client that wants to reach young men during football season. The client moves part of its fall paid social budget into a 6 episode "Can Dee make the kick?" series on your channels, with category exclusivity for the season.&nbsp;</dd>
           <dt>How they buy</dt><dd>
             <div class="buy">
-              <div><b>Season sponsorship</b><p>A title sponsor across "Project NFL" and the UFL season.</p></div>
-              <div><b>Upfront commitment</b><p>A guaranteed number of video views across YouTube and Shorts.</p></div>
-              <div><b>Custom content</b><p>Branded challenges or a short series.</p></div>
+              <div><b>Guaranteed views on a CPM</b><p>The agency buys a set number of views across your YouTube, IG and TikTok at an agreed cost per 1,000 views, the same way they buy TV or paid social.</p></div>
             </div>
           </dd>
-          <dt>Why me</dt><dd>I have spent five years selling sports media to brands and agencies at Genius Sports.</dd>
+          <dt>The math</dt><dd>10 million guaranteed views at a $25 CPM is a $250,000 order. Category exclusivity for the season can be priced as a premium on top.</dd>
+          <dt>What wins the budget</dt><dd>A CPM that holds up next to paid social, plus proof people watch the whole episode and results like promo codes.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>Turn your back catalog into a TV channel</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Package years of past videos into a 24/7 Deestroying channel on free streaming TV services like Pluto TV, Samsung TV Plus, Roku Channel or Tubi. Ads run in every break, and you get a share from the platforms.</dd>
+          <dt>Why now</dt><dd>Your old videos are earning little on YouTube today. A channel turns them into recurring revenue and puts you on TV screens, which also helps when pitching agencies.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>Which door should we open first?</h3></header>
+        <dl>
+          <dt>My question</dt><dd>Is there one category or brand you haven't worked with yet but want to? Tell me. That's a door I would work on opening.</dd>
+          <dt>A few to consider</dt><dd>
+            <ul>
+              <li>Financial services and student banking</li>
+              <li>Autos</li>
+              <li>Phone plans and telecom</li>
+            </ul>
+          </dd>
+          <dt>Why these</dt><dd>All three spend heavily to reach young men, and I didn't see them in your past brand deals.</dd>
         </dl>
       </article>
     </div>
@@ -290,7 +236,7 @@ body:not(.editing) [data-rid].removed { display: none !important; }
         </ul>
       </div>
       <div>
-        <p>I believe athlete led media is changing sports media for the better. You bet on yourself when the NCAA told you to stop, and then made it to the pros anyway. That story is why fans trust you, and it would be a dream to help build the business side around it.</p>
+        <p>I believe athlete led media is changing sports media for the better. I love your story of betting on yourself, and would be awesome to work for someone who's been so successful in the space and is only growing.</p>
       </div>
     </div>
   </section>
@@ -323,7 +269,5 @@ body:not(.editing) [data-rid].removed { display: none !important; }
   });
 })();
 </script>
-
-
 </body>
 </html>
