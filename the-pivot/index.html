@@ -2,14 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>The Pivot Revenue Plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: a film-room scouting report. Single reading column, a stat strip, play-card opportunities, a slot-value calculator, then the ask. */
 :root {
   --bg: #f5f6f3;
   --surface: #ffffff;
@@ -35,7 +34,6 @@
   --accent: #f2b919; --accent-ink: #101317; --field: #5fb790; --note-bg: #2e2a17; color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; }
 body {
   background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
@@ -95,6 +93,13 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
 .play.edge { border-left-color: var(--field); }
 .tag { justify-self: start; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: var(--field); color: var(--surface); padding: .2rem .5rem; }
 @media (max-width: 560px) { .play dl { grid-template-columns: 1fr; gap: .1rem; } .play dd { margin-bottom: .6rem; } }
+.play dd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.play dd li b { font-weight: 600; }
+.buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+.buy div { background: var(--bg); border: 1px solid var(--line); padding: .8rem .9rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.buy div b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .01em; }
+.buy div p { font-size: .92rem; }
+@media (max-width: 560px) { .buy { grid-template-columns: 1fr; } }
 
 /* Calculator */
 .calc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: grid; gap: 1.2rem; }
@@ -133,7 +138,32 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
 .sources ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
 .sources ol a { word-break: break-word; }
 .fine { font-size: .8rem; color: var(--muted); }
+.footer { margin-top: 2rem; }
 @media (prefers-reduced-motion: no-preference) { .ask button { transition: transform .15s ease; } .ask button:hover { transform: translateY(-1px); } }
+
+/* Edit mode: only shown when the link ends in #edit */
+.editbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 2px solid var(--accent); box-shadow: 0 -6px 20px rgba(0,0,0,.12);
+  padding: .7rem max(16px, env(safe-area-inset-right, 0px)) calc(.7rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.editbar-inner { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.editbar-status { flex: 1 1 14rem; min-width: 0; font-size: .85rem; color: var(--muted); }
+.editbar-status b { color: var(--ink); }
+.editbar button { font: 600 .85rem var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: .5rem .75rem; cursor: pointer; }
+.editbar button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.editbar button.danger { color: #b3261e; }
+body.editing { padding-bottom: 9rem; }
+body.editing [data-eid] { outline: 1px dashed var(--line); outline-offset: 3px; cursor: text; }
+body.editing [data-eid]:hover { outline-color: var(--accent); }
+body.editing [data-eid]:focus { outline: 2px solid var(--accent); }
+[data-eid].changed { background: var(--note-bg); }
+.editfab { position: fixed; z-index: 19; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font: 600 .8rem var(--body); background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .85rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.10); }
+.editfab:hover { color: var(--ink); border-color: var(--accent); }
+.delbox { display: none; position: absolute; top: 6px; right: 6px; z-index: 5; font: 600 .72rem var(--body); background: var(--surface); color: #b3261e; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; cursor: pointer; }
+.delbox:hover { border-color: #b3261e; }
+body.editing [data-rid] { position: relative; }
+body.editing .delbox { display: inline-block; }
+body.editing [data-rid].removed { opacity: .4; outline: 1px dashed #b3261e; outline-offset: 3px; }
+body:not(.editing) [data-rid].removed { display: none !important; }
 </style>
 </head>
 <body>
@@ -142,46 +172,43 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
 
   <header class="hero">
     <p class="eyebrow">Prepared for Alicia Zubikowski, Ryan Clark, Channing Crowder &amp; Fred Taylor</p>
-    <h1>Five new ad revenue plays for <span class="mark">The Pivot</span></h1>
+    <h1>Six new ad revenue plays for <span class="mark">The Pivot</span></h1>
     <p class="lede">The Pivot has a Netflix license, a live NFL Films show and fresh investment from Howard Schultz. Each of those makes the show easier to sell to advertisers. Here is where I think the next ad dollars are, and how I would go get them.</p>
     <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span></p>
   </header>
 
   <div class="stats" role="list">
-    <div class="stat" role="listitem"><b>$50M+</b><span>Show valuation before Pivot Sports and Netflix, per Alicia Zubikowski <sup>[1]</sup></span></div>
-    <div class="stat" role="listitem"><b>Mid-7</b><span>Figure value of the Netflix video license, two years plus an option <sup>[1]</sup></span></div>
-    <div class="stat" role="listitem"><b>~500K</b><span>YouTube views for the Pivot Sports debut in about a day <sup>[4]</sup></span></div>
-    <div class="stat" role="listitem"><b>1.2M</b><span>YouTube subscribers and 311M lifetime views, July 2025 <sup>[6]</sup></span></div>
+    <div class="stat" role="listitem"><b>$50M+</b><span>Show valuation before Pivot Sports and Netflix, per Alicia Zubikowski</span></div>
+    <div class="stat" role="listitem"><b>Mid-7</b><span>Figure value of the Netflix video license, two years plus an option</span></div>
+    <div class="stat" role="listitem"><b>~500K</b><span>YouTube views for the Pivot Sports debut in about a day</span></div>
+    <div class="stat" role="listitem"><b>1.2M</b><span>YouTube subscribers and 311M lifetime views, July 2025</span></div>
   </div>
 
   <section aria-labelledby="where">
     <p class="eyebrow">Where the business stands</p>
     <h2 id="where">Independent, and selling more than ever</h2>
     <ol class="timeline">
-      <li><time>2024</time><span>Fanatics signs on as primary partner. The deal ends by mutual agreement late that year and the show goes back to independent. <sup>[2]</sup></span></li>
-      <li><time>Jul 2026</time><span>Ryan Clark leaves ESPN after 11 years. <sup>[3]</sup></span></li>
-      <li><time>Sep 8, 2026</time><span>Netflix begins streaming The Pivot under a non-exclusive license, with first-look rights on new Pivot25 projects and Netflix-only bonus episodes. <sup>[3][4]</sup></span></li>
-      <li><time>Sep 14, 2026</time><span>The Pivot Sports launches as a weekly live studio show with NFL Films, streamed on The Pivot's YouTube channel. <sup>[4]</sup></span></li>
-      <li><time>Sep 22, 2026</time><span>Howard Schultz invests in Pivot25 and joins as a strategic partner. <sup>[5]</sup></span></li>
-      <li><time>Fall 2026</time><span>Pivot Sports adds a Friday episode, and Pivot25 extends its NFL Films partnership for multiple years. <sup>[4]</sup></span></li>
+      <li><time>Sep 14, 2026</time><span>The Pivot Sports launches as a weekly live studio show with NFL Films, streamed on The Pivot's YouTube channel.</span></li>
+      <li><time>Sep 22, 2026</time><span>Howard Schultz invests in Pivot25 and joins as a strategic partner.</span></li>
+      <li><time>Fall 2026</time><span>Pivot Sports adds a Friday episode, and Pivot25 extends its NFL Films partnership for multiple years.</span></li>
     </ol>
-    <p>In two years the show went from one partner to a portfolio: an audio podcast, a YouTube channel, a clips channel, a live show, a Netflix window and a production company. Each one is a separate thing an advertiser can buy.</p>
+    <p>In about three months The Pivot added a live NFL Films show, a second weekly episode and a major investor, on top of the audio podcast, the YouTube and clips channels and the Netflix window. Each one is a separate thing an advertiser can buy.</p>
   </section>
 
   <section aria-labelledby="market">
     <p class="eyebrow">The market</p>
     <h2 id="market">Advertisers are following podcasts to video</h2>
     <div class="market">
-      <div><b>$2.86B</b><span>US podcast ad revenue in 2025, up 17.6% from 2024 (IAB and PwC) <sup>[7]</sup></span></div>
-      <div><b>700M hrs</b><span>Podcasts watched on YouTube on TV screens in one month of late 2025, almost double the year before <sup>[7]</sup></span></div>
-      <div><b>$25–40</b><span>Typical CPM for host-read sponsorships on individual shows <sup>[8]</sup></span></div>
+      <div><b>$2.86B</b><span>US podcast ad revenue in 2025, up 17.6% from 2024 (IAB and PwC)</span></div>
+      <div><b>700M hrs</b><span>Podcasts watched on YouTube on TV screens in one month of late 2025, almost double the year before</span></div>
+      <div><b>$25–40</b><span>Typical CPM for host-read sponsorships on individual shows</span></div>
     </div>
     <p>Buyers now treat top video podcasts as premium inventory, closer to TV than to audio. The Pivot already has the TV signals: NFL Films production, a live weekly slot and a Netflix deal.</p>
   </section>
 
   <section aria-labelledby="plays">
     <p class="eyebrow">The opportunities</p>
-    <h2 id="plays">Five plays I would run</h2>
+    <h2 id="plays">Six plays I would run</h2>
     <div class="plays">
 
       <article class="play">
@@ -217,7 +244,7 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
       <article class="play">
         <header><h3>Turn the clips into their own product</h3></header>
         <dl>
-          <dt>The idea</dt><dd>The Pivot Podcast Clips channel has about 121K subscribers and 51.8M views across roughly 740 videos <sup>[9]</sup>. Package clips and Shorts into branded series, such as a sponsored "best moments of the week", and sell them with the main show or on their own.</dd>
+          <dt>The idea</dt><dd>The Pivot Podcast Clips channel has about 121K subscribers and 51.8M views across roughly 740 videos. Package clips and Shorts into branded series, such as a sponsored "best moments of the week", and sell them with the main show or on their own.</dd>
           <dt>Why now</dt><dd>Clips reach younger viewers who may never watch a two-hour episode, and brands are buying short-form creator content at scale.</dd>
           <dt>Who buys it</dt><dd>Gaming, energy drinks, sports apparel, streaming services.</dd>
           <dt>First move</dt><dd>Add a clips add-on to every full-show deal so the sponsor's message travels further.</dd>
@@ -235,37 +262,34 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
         </dl>
       </article>
 
-    </div>
-  </section>
+      <article class="play edge">
+        <span class="tag">Where my relationships help</span>
+        <header><h3>Open new categories and the agencies that buy them</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Most big ad budgets are planned and bought by media agencies, not by brands directly. Get The Pivot onto agency plans as a regular line item, and bring in categories that don't advertise on the show today.</dd>
+          <dt>Why now</dt><dd>Netflix, NFL Films and a live weekly show give agency buyers the scale and production quality they need to approve a show for their clients. Agencies are also moving more money into video podcasts and creators.</dd>
+          <dt>New categories</dt><dd>
+            <ul>
+              <li><b>Financial services and fintech:</b> banks, credit cards, investing apps and financial literacy, a natural fit for life after football.</li>
+              <li><b>Health and telehealth:</b> mental health apps, men's health, health insurers, tied to the honest conversations the show is known for.</li>
+              <li><b>Autos and EVs:</b> NFL-season buyers that want an engaged male audience.</li>
+              <li><b>Tech and AI:</b> phones, laptops, AI assistants and B2B software reaching business-minded fans.</li>
+              <li><b>Grooming, style and travel:</b> premium brands that fit the hosts' personalities.</li>
+            </ul>
+          </dd>
+          <dt>The agencies</dt><dd>The holding companies (Omnicom, WPP, Publicis, Dentsu, Havas) control most national TV and video budgets. Independent agencies like Horizon Media, Canvas Worldwide, PMG and Tinuiti move faster and often test new formats first. Many agencies and brands also run multicultural media programs with set-aside budgets. If The Pivot qualifies, that is another way in.</dd>
+          <dt>How they buy</dt><dd>
+            <div class="buy">
+              <div><b>Season sponsorship</b><p>A direct deal for host reads and a title or segment sponsorship across the NFL season, written into the client's annual plan.</p></div>
+              <div><b>Upfront commitment</b><p>A guaranteed number of video views across YouTube, audio and clips, bought in the spring for the next season alongside TV and streaming.</p></div>
+              <div><b>Custom content</b><p>Branded segments or a short series built with the agency's content team, such as a sponsored life-after-football episode for a financial brand.</p></div>
+            </div>
+          </dd>
+          <dt>Why me</dt><dd>I have spent five years selling sports media to brands and agencies at Genius Sports. I know how agency buyers plan, what they ask for, and how to get a show onto a buy.</dd>
+        </dl>
+      </article>
 
-  <section aria-labelledby="slot">
-    <p class="eyebrow">Quick math</p>
-    <h2 id="slot">What one sponsor read is worth</h2>
-    <div class="calc">
-      <div class="calc-grid">
-        <label for="views">Views per episode
-          <input id="views" type="number" inputmode="numeric" min="0" step="10000" value="500000">
-        </label>
-        <label for="cpm">CPM in dollars
-          <input id="cpm" type="number" inputmode="decimal" min="0" step="1" value="30">
-        </label>
-        <div class="result" aria-live="polite">
-          <b id="out">$15,000</b>
-          <span>per sponsor read, per episode</span>
-        </div>
-      </div>
-      <p class="fine">Starts at the Pivot Sports debut's ~500K views and a $30 CPM, the middle of the published host-read range <sup>[4][8]</sup>. Change either number. This is an estimate from public benchmarks, not The Pivot's actual pricing.</p>
     </div>
-  </section>
-
-  <section aria-labelledby="first90">
-    <p class="eyebrow">How I would start</p>
-    <h2 id="first90">My first 90 days</h2>
-    <ol class="plan">
-      <li><b>Days 1–30</b><ul><li>Audit current sponsors, rates and unsold inventory across audio, YouTube, clips and Pivot Sports.</li><li>Write the brand-safety policy.</li><li>Build the season rate card.</li></ul></li>
-      <li><b>Days 31–60</b><ul><li>Pitch the Pivot Sports title sponsorship.</li><li>Take the CTV story to agencies.</li><li>Sign one partner for the conversations series.</li></ul></li>
-      <li><b>Days 61–90</b><ul><li>Launch a data-powered segment with a sponsor.</li><li>Add clips to every deal.</li><li>Report results and set targets for next season.</li></ul></li>
-    </ol>
   </section>
 
   <section aria-labelledby="me">
@@ -279,7 +303,6 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
           <li>Experience selling sports media to brands and agencies</li>
           <li>Working knowledge of how official sports data powers live content and ads</li>
         </ul>
-        <p class="note"><b>Kevin: fill in before sending</b>Add 2–3 real numbers here, like revenue you grew, deals you closed or partners you signed.</p>
       </div>
       <div>
         <h3>Why The Pivot</h3>
@@ -298,38 +321,14 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
     </div>
   </div>
 
-  <section class="sources" aria-labelledby="src">
-    <p class="eyebrow" id="src">Sources</p>
-    <ol>
-      <li><a href="https://awfulannouncing.com/podcasts/the-pivot-navigating-biggest-pivot-yet-ryan-clark-exit-espn.html" target="_blank" rel="noopener">Awful Announcing: How The Pivot is navigating its biggest pivot yet</a></li>
-      <li><a href="https://frontofficesports.com/ryan-clark-pivot-podcast-splits-with-fanatics/" target="_blank" rel="noopener">Front Office Sports: The Pivot splits with Fanatics</a></li>
-      <li><a href="https://thegrio.com/2026/08/31/ryan-clark-the-pivot-podcast-netflix/" target="_blank" rel="noopener">theGrio: The Pivot's multi-year Netflix partnership</a></li>
-      <li><a href="https://barrettmedia.com/2026/09/14/ryan-clark-the-pivot-sports-nfl-films/" target="_blank" rel="noopener">Barrett Media: The Pivot Sports launches with NFL Films</a></li>
-      <li><a href="https://barrettmedia.com/2026/09/23/howard-schultz-starbucks-pivot25-productions/" target="_blank" rel="noopener">Barrett Media: Howard Schultz partners with Pivot25 Productions</a></li>
-      <li><a href="https://vidiq.com/youtube-stats/channel/UCUnxiP7q4RDDyeioZFZLnXA" target="_blank" rel="noopener">vidIQ: The Pivot Podcast channel stats (July 2025)</a></li>
-      <li><a href="https://www.emarketer.com/content/faq-on-podcasting--video-s-rise--ctv-growth--what-means-advertisers-2026" target="_blank" rel="noopener">eMarketer: Video's rise and CTV growth in podcasting, 2026</a></li>
-      <li><a href="https://www.acast.com/en/news-and-insights/how-much-does-podcast-advertising-cost" target="_blank" rel="noopener">Acast: How much does podcast advertising cost</a></li>
-      <li><a href="https://socialcounts.org/youtube-live-subscriber-count/UCN5bmo9sLlUJVGJe5egRI0A" target="_blank" rel="noopener">Social Counts: The Pivot Podcast Clips channel</a></li>
-    </ol>
-    <p class="fine">Independent analysis based on public reporting. Not affiliated with The Pivot or Pivot25 Productions. Figures are as reported by the sources above and have not been verified with the company.</p>
-  </section>
+  <p class="fine footer">Independent analysis based on public reporting. Not affiliated with The Pivot or Pivot25 Productions. Figures have not been verified with the company.</p>
 
 </div>
 
+
+
 <script>
 (function () {
-  var views = document.getElementById('views');
-  var cpm = document.getElementById('cpm');
-  var out = document.getElementById('out');
-  function update() {
-    var v = parseFloat(views.value) || 0;
-    var c = parseFloat(cpm.value) || 0;
-    var value = Math.round(v / 1000 * c);
-    out.textContent = '$' + value.toLocaleString('en-US');
-  }
-  views.addEventListener('input', update);
-  cpm.addEventListener('input', update);
-  update();
 
   var btn = document.getElementById('copy');
   var phone = document.getElementById('phone');
@@ -348,5 +347,7 @@ section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid
   });
 })();
 </script>
+
+
 </body>
 </html>
