@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Athlete Media Sales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;600;700&amp;family=Space+Mono:wght@700&amp;display=swap">
+<style>
+:root {
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5d5f66;
+  --line: #dcdcd8;
+  --accent: #19d27c;      /* signal green */
+  --accent-ink: #111111;
+  --field: #0a7a4a;       /* deep green, secondary */
+  --note-bg: #e6faf0;
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0e0f; --surface: #18181a; --ink: #f1f1ee; --muted: #a2a3a8; --line: #2c2c30;
+    --accent: #3ee08f; --accent-ink: #0e0e0f; --field: #5fe3a1; --note-bg: #0f2a1c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0e0f; --surface: #18181a; --ink: #f1f1ee; --muted: #a2a3a8; --line: #2c2c30;
+  --accent: #3ee08f; --accent-ink: #0e0e0f; --field: #5fe3a1; --note-bg: #0f2a1c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.3rem); font-weight: 400; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 400; }
+h3 { font-size: 1.3rem; font-weight: 400; letter-spacing: .02em; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--field); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid var(--line); }
+
+/* Hero */
+.hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.25rem; border-top: none; }
+.hero h1 .mark { background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: .05em; }
+.lede { font-size: 1.15rem; color: var(--ink); }
+.from { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font-size: .95rem; }
+.from strong { color: var(--ink); }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.stat { padding: 1rem 1.1rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { font-family: var(--display); font-size: 2.2rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: none; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .7rem; border-bottom: 1px dashed var(--line); }
+.timeline time { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .2rem; }
+@media (max-width: 480px) { .timeline li { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Market */
+.market { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.market div { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.market b { font-family: var(--display); font-size: 1.9rem; font-weight: 400; line-height: 1; color: var(--field); font-variant-numeric: tabular-nums; }
+.market span { font-size: .9rem; color: var(--muted); }
+.market.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .market, .market.two-up { grid-template-columns: 1fr; } }
+
+/* Play cards */
+.plays { display: grid; gap: 1.25rem; }
+.play { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 1.4rem 1.5rem; display: grid; gap: .9rem; }
+.play header { display: grid; gap: .35rem; }
+.play dl { margin: 0; display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: .55rem 1rem; }
+.play dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.play dd { margin: 0; min-width: 0; }
+.play.edge { border-left-color: var(--field); }
+.tag { justify-self: start; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: var(--field); color: var(--surface); padding: .2rem .5rem; }
+@media (max-width: 560px) { .play dl { grid-template-columns: 1fr; gap: .1rem; } .play dd { margin-bottom: .6rem; } }
+.play dd > p + ul, .play dd > ul + p { margin-top: .5rem; }
+.play dd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.play dd li b { font-weight: 600; }
+.buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+.buy div { background: var(--bg); border: 1px solid var(--line); padding: .8rem .9rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.buy div b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .01em; }
+.buy div p { font-size: .92rem; }
+@media (max-width: 560px) { .buy { grid-template-columns: 1fr; } }
+
+/* Calculator */
+.calc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: grid; gap: 1.2rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.calc label { display: grid; gap: .35rem; font-size: .85rem; color: var(--muted); }
+.calc input { font: 500 1.1rem var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .55rem .7rem; width: 100%; font-variant-numeric: tabular-nums; }
+.result { display: grid; gap: .2rem; }
+.result b { font-family: var(--display); font-size: 2.6rem; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.result span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* Plan */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.plan li { border-top: 4px solid var(--ink); padding-top: .8rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.plan li b { font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+.plan ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+@media (max-width: 720px) { .plan { grid-template-columns: 1fr; } }
+
+/* About + note */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.two > div { display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.two ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.note { background: var(--note-bg); border: 1px dashed var(--accent); padding: .8rem 1rem; font-size: .9rem; }
+.note b { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .2rem; }
+
+/* Ask */
+.ask { background: var(--ink); color: var(--bg); padding: 2rem 1.75rem; display: grid; gap: 1rem; margin-top: 3rem; }
+.ask h2 { color: var(--bg); }
+.ask p { color: var(--bg); opacity: .85; }
+.contact { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.phone { font: 500 1.3rem var(--mono); user-select: all; }
+.ask button { font: 600 .9rem var(--body); background: var(--accent); color: var(--accent-ink); border: none; padding: .55rem .9rem; cursor: pointer; }
+
+/* Sources */
+.sources ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.sources ol a { word-break: break-word; }
+.fine { font-size: .8rem; color: var(--muted); }
+.footer { margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) { .ask button { transition: transform .15s ease; } .ask button:hover { transform: translateY(-1px); } }
+
+.perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .perks { grid-template-columns: 1fr; } }
+.perks div { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Prepared by Kevin Weber</p>
+    <h1>Selling athlete media the way <span class="mark">brands buy media</span></h1>
+    <p class="lede">Most athlete and creator deals still come from brand direct budgets. Pricing data lets agencies sell into the much bigger media budgets held by ad agencies. Here is how that opens more revenue, and where I would help.</p>
+    <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span><span>Looking for a brand partnerships role</span></p>
+  </header>
+  <section aria-labelledby="data">
+    <p class="eyebrow">What data changes</p>
+    <h2 id="data">Why pricing data opens more revenue for agencies</h2>
+    <p>Today most athlete and creator deals come from one place: a brand's sponsorship or influencer budget, negotiated brand direct. Pricing data lets rep firms and agents sell into the much bigger media budgets that sit with ad agencies.</p>
+    <div class="buy perks">
+      <div><b>Where most deals come from today</b><p>Brand direct sponsorship and influencer budgets. Negotiated one deal at a time, often priced on follower counts and past rates.</p></div>
+      <div><b>Where data opens the door</b><p>Media budgets planned by holding companies, independent agencies and social media buying agencies. These are bought on audience, reach and results, not gut feel.</p></div>
+    </div>
+    <div class="buy perks">
+      <div><b>Speak the buyer's language</b><p>Media buyers need numbers they can put in a plan: who the audience is, how well it fits, and a price they can compare to other channels.</p></div>
+      <div><b>Defend the number</b><p>Marketability, comparable deals and audience fit give an agent a target and a walk-away point, so deals don't get talked down to the first offer.</p></div>
+      <div><b>Every term has a price</b><p>Exclusivity, usage rights, deal length, in person time and timing each carry their own value, instead of hiding inside one flat fee.</p></div>
+      <div><b>Proof that renews</b><p>Show audience fit before the deal and consistent reporting after it. That turns one-off posts into season-long partnerships.</p></div>
+    </div>
+  </section>
+  <section aria-labelledby="doors">
+    <p class="eyebrow">New doors</p>
+    <h2 id="doors">From the agent's desk to the agency's media plan</h2>
+    <p>Each of these is new money for a rep firm and its athlete and creator clients, on top of brand direct deals, not instead of them.</p>
+    <div class="plays">
+      <article class="play edge">
+        <header><h3>Holding company agencies</h3></header>
+        <dl>
+          <dt>The budget</dt><dd>Large annual media plans for the biggest brands, including creator and online video lines.</dd>
+          <dt>Why data unlocks it</dt><dd>They buy on audience and reach, and every dollar has to hold up in front of the client. Data gives them numbers that compare to any other channel on the plan.</dd>
+          <dt>The pitch</dt><dd>Multi-athlete and multi-season packages, with audience fit data to justify the spend and renewals built in.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>Independent agencies</h3></header>
+        <dl>
+          <dt>The budget</dt><dd>Full media plans for mid-size and challenger brands that want to stand out.</dd>
+          <dt>Why data unlocks it</dt><dd>They move fast but run lean teams. Data does the vetting for them, so a new channel is an easier yes.</dd>
+          <dt>The pitch</dt><dd>An athlete led series sold as one package across YouTube, IG and TikTok, priced with data and reported like any other media buy.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>Social media buying agencies</h3></header>
+        <dl>
+          <dt>The budget</dt><dd>Paid social budgets that are much bigger than creator budgets.</dd>
+          <dt>Why data unlocks it</dt><dd>They live on performance numbers. Audience fit and consistent reporting let them treat an athlete's channels like another placement on the plan.</dd>
+          <dt>The pitch</dt><dd>Move part of a paid social flight onto an athlete's own channels, with the same clear deliverables and reporting they expect from a platform buy.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="me">
+    <p class="eyebrow">About me</p>
+    <h2 id="me">Why I made this</h2>
+    <div class="two">
+      <div>
+        <h3>What I bring</h3>
+        <ul>
+          <li>Five years building the digital ads business at Genius Sports</li>
+          <li>Experience selling sports media to brands and agencies</li>
+          <li>Fluent in how agencies plan, buy and measure media</li>
+        </ul>
+      </div>
+      <div>
+        <p>I believe athlete led media is changing sports media for the better. I want to help a forward thinking agency get its clients paid what they are worth, and bring in brand money that hasn't found athletes yet.</p>
+      </div>
+    </div>
+  </section>
+  <div class="ask">
+    <p>I'm looking for a brand partnerships role at an agency that thinks this way. If this sounds like your team, I would love to talk.</p>
+    <div class="contact">
+      <span>Kevin Weber</span>
+      <span class="phone" id="phone">(518) 469-5278</span>
+      <button type="button" id="copy">Copy number</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+
+  var btn = document.getElementById('copy');
+  var phone = document.getElementById('phone');
+  btn.addEventListener('click', function () {
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(phone);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected. Press copy';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone.textContent.trim()).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy number'; }, 1800);
+      }, selectIt);
+    } else { selectIt(); }
+  });
+})();
+</script>
+</body>
+</html>
