@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>JesserCo Revenue Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #0e1116;
+  --muted: #5a6170;
+  --line: #d9dde4;
+  --accent: #2f6bff;      /* hoop-light blue */
+  --accent-ink: #ffffff;
+  --field: #e2462b;       /* rim red, secondary */
+  --note-bg: #e6edff;
+  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1015; --surface: #161a22; --ink: #eef0f4; --muted: #9aa2b1; --line: #282e3a;
+    --accent: #5b8cff; --accent-ink: #0d1015; --field: #ff7a5c; --note-bg: #18233d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1015; --surface: #161a22; --ink: #eef0f4; --muted: #9aa2b1; --line: #282e3a;
+    --accent: #5b8cff; --accent-ink: #0d1015; --field: #ff7a5c; --note-bg: #18233d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); font-weight: 400; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--field); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid var(--line); }
+
+/* Hero */
+.hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.25rem; border-top: none; }
+.hero h1 .mark { background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: .05em; }
+.lede { font-size: 1.15rem; color: var(--ink); }
+.from { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font-size: .95rem; }
+.from strong { color: var(--ink); }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.stat { padding: 1rem 1.1rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { font-family: var(--display); font-size: 2.2rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: none; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .7rem; border-bottom: 1px dashed var(--line); }
+.timeline time { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .2rem; }
+@media (max-width: 480px) { .timeline li { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Market */
+.market { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.market div { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.market b { font-family: var(--display); font-size: 1.9rem; font-weight: 900; line-height: 1; color: var(--field); font-variant-numeric: tabular-nums; }
+.market span { font-size: .9rem; color: var(--muted); }
+.market.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .market, .market.two-up { grid-template-columns: 1fr; } }
+
+/* Play cards */
+.plays { display: grid; gap: 1.25rem; }
+.play { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 1.4rem 1.5rem; display: grid; gap: .9rem; }
+.play header { display: grid; gap: .35rem; }
+.play dl { margin: 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .55rem 1rem; }
+.play dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.play dd { margin: 0; min-width: 0; }
+.play.edge { border-left-color: var(--field); }
+.tag { justify-self: start; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: var(--field); color: var(--surface); padding: .2rem .5rem; }
+@media (max-width: 560px) { .play dl { grid-template-columns: 1fr; gap: .1rem; } .play dd { margin-bottom: .6rem; } }
+.play dd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.play dd li b { font-weight: 600; }
+.buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+.buy div { background: var(--bg); border: 1px solid var(--line); padding: .8rem .9rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.buy div b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .01em; }
+.buy div p { font-size: .92rem; }
+@media (max-width: 560px) { .buy { grid-template-columns: 1fr; } }
+
+/* Calculator */
+.calc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: grid; gap: 1.2rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.calc label { display: grid; gap: .35rem; font-size: .85rem; color: var(--muted); }
+.calc input { font: 500 1.1rem var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .55rem .7rem; width: 100%; font-variant-numeric: tabular-nums; }
+.result { display: grid; gap: .2rem; }
+.result b { font-family: var(--display); font-size: 2.6rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.result span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* Plan */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.plan li { border-top: 4px solid var(--ink); padding-top: .8rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.plan li b { font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+.plan ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+@media (max-width: 720px) { .plan { grid-template-columns: 1fr; } }
+
+/* About + note */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.two > div { display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.two ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.note { background: var(--note-bg); border: 1px dashed var(--accent); padding: .8rem 1rem; font-size: .9rem; }
+.note b { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .2rem; }
+
+/* Ask */
+.ask { background: var(--ink); color: var(--bg); padding: 2rem 1.75rem; display: grid; gap: 1rem; margin-top: 3rem; }
+.ask h2 { color: var(--bg); }
+.ask p { color: var(--bg); opacity: .85; }
+.contact { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.phone { font: 500 1.3rem var(--mono); user-select: all; }
+.ask button { font: 600 .9rem var(--body); background: var(--accent); color: var(--accent-ink); border: none; padding: .55rem .9rem; cursor: pointer; }
+
+/* Sources */
+.sources ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.sources ol a { word-break: break-word; }
+.fine { font-size: .8rem; color: var(--muted); }
+.footer { margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) { .ask button { transition: transform .15s ease; } .ask button:hover { transform: translateY(-1px); } }
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Prepared by Kevin Weber</p>
+    <h1>New ad revenue plays for <span class="mark">JesserCo</span></h1>
+    <p class="lede">Jesser is billed as the biggest individual sports creator on YouTube, the NBA made him its All-Star ambassador, and JesserCo now has the structure of a real media company. That makes it easier than ever to sell. Here is where I think the next ad dollars are.</p>
+    <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span></p>
+  </header>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>50M+</b><span>Subscribers on the main Jesser channel, 2026</span></div>
+    <div class="stat" role="listitem"><b>5.7M</b><span>Subscribers on Team Jesser, 2026</span></div>
+    <div class="stat" role="listitem"><b>8 figures</b><span>Bucketsquad gross sales in 2025, per Sports Business Journal</span></div>
+    <div class="stat" role="listitem"><b>75</b><span>Dick's Sporting Goods stores carrying Bucketsquad, per Adweek, Apr 2026</span></div>
+  </div>
+  <section aria-labelledby="where">
+    <p class="eyebrow">Where the business stands</p>
+    <h2 id="where">From a channel to a company</h2>
+    <ol class="timeline">
+      <li><time>2025</time><span>Signs with CAA for representation in all areas</span></li>
+      <li><time>2025</time><span>Bucketsquad passes eight figures in gross sales</span></li>
+      <li><time>Feb 2026</time><span>NBA names Jesser a 360&deg; ambassador for All-Star in Los Angeles. He demos the new "POV Mode" on stage with Adam Silver, Cooper Flagg and Kon Knueppel</span></li>
+      <li><time>Apr 2026</time><span>Launches JesserCo, bringing Jesser Media and Bucketsquad under one roof. Zach Miller becomes president and former adidas basketball GM Eric Wise takes over Bucketsquad</span></li>
+      <li><time>2026</time><span>New sub-brands and a hard goods line planned inside JesserCo</span></li>
+    </ol>
+    <p>JesserCo now has a media brand, a retail brand and a league that treats Jesser as a partner. For advertisers, that means one company that can reach young basketball fans on YouTube, in stores and at NBA events.</p>
+  </section>
+  <section aria-labelledby="market">
+    <p class="eyebrow">The market</p>
+    <h2 id="market">Brands are following young fans to creators</h2>
+    <div class="market two-up">
+      <div><b>$37B</b><span>US creator ad spend in 2025, up 26% from 2024 (IAB)</span></div>
+      <div><b>$11B</b><span>YouTube ad revenue in Q2 2026, up 13% from a year earlier, helped by sports (Alphabet)</span></div>
+    </div>
+    <p>Young sports fans live on YouTube, and brands are moving budget there to find them. Few creators can offer that audience at Jesser's size, with retail and NBA access on top.</p>
+  </section>
+  <section aria-labelledby="plays">
+    <p class="eyebrow">The opportunities</p>
+    <h2 id="plays">A few ideas for new ad revenue</h2>
+    <div class="plays">
+      <article class="play">
+        <header><h3>Sell the NBA season as a Jesser season</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Package Jesser's challenge videos from October to June into one season with a title sponsor, plus presenting sponsors for repeat formats like games against NBA players.</dd>
+          <dt>Why now</dt><dd>The NBA made him an All-Star ambassador in 2026. His content now follows the league calendar, and brands plan their basketball budgets the same way.</dd>
+          <dt>Who buys it</dt><dd>Quick-service restaurants, wireless, gaming and sports drinks that want young basketball fans all season.</dd>
+          <dt>First move</dt><dd>Build a one-page season calendar and take it to two brands that already buy NBA inventory.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>Turn Bucketsquad into a media partner</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Sell retail partners and footwear brands joint programs that run across Jesser videos and Bucketsquad drops, like a back-to-school launch in videos and in Dick's stores at the same time.</dd>
+          <dt>Why now</dt><dd>JesserCo now has both brands under one roof, and a hard goods line is on the way. Retailers have co-marketing budgets set aside for exactly this.</dd>
+          <dt>Who buys it</dt><dd>Sporting goods retailers, basketball footwear and equipment brands, and back-to-school advertisers.</dd>
+          <dt>First move</dt><dd>Pitch one retail partner on a co-funded campaign around the hard goods launch.</dd>
+        </dl>
+      </article>
+      <article class="play edge">
+        <span class="tag">Where my background helps</span>
+        <header><h3>Challenges powered by live NBA data</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Use official stats to build recurring formats a brand can own, like "Beat the stat line": Jesser tries to match a player's real numbers from last night's game.</dd>
+          <dt>Why now</dt><dd>His NBA partnership puts him close to the league's games and players. Real stats make every video timely and easy to repeat each week.</dd>
+          <dt>Who buys it</dt><dd>Telecom, tech, gaming and fintech. With a young audience, I would keep betting brands off these segments.</dd>
+          <dt>Why me</dt><dd>I have spent five years at Genius Sports, where sports data and advertising meet. I know how these integrations are built and sold.</dd>
+        </dl>
+      </article>
+      <article class="play edge">
+        <span class="tag">Where my relationships help</span>
+        <header><h3>Open revenue from marketing agencies</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Most of Jesser's deals today are brand deals. Most big ad budgets are planned and bought by media agencies, so the next step is getting JesserCo onto agency plans.</dd>
+          <dt>Why now</dt><dd>Agencies are moving more money into creators and YouTube every year, and Jesser has the scale their plans need.</dd>
+          <dt>New categories</dt><dd>
+            <ul>
+              <li>Financial services for young adults</li>
+              <li>Phone plans and telecom</li>
+              <li>Gaming and tech</li>
+              <li>Snacks and beverages</li>
+              <li>Grooming</li>
+            </ul>
+          </dd>
+          <dt>The agencies</dt><dd>The holding companies (Omnicom, WPP, Publicis) who control big national video budgets. Independent agencies like Horizon Media, Canvas Worldwide, PMG and Tinuiti move faster and often test new formats first. Paid social agencies for Shorts and clips.</dd>
+          <dt>How they buy</dt><dd>
+            <div class="buy">
+              <div><b>Season sponsorship</b><p>A brand owns the Jesser NBA season across YouTube, Shorts and social.</p></div>
+              <div><b>Upfront commitment</b><p>A guaranteed number of views across Jesser channels, planned like any video buy.</p></div>
+              <div><b>Custom content</b><p>A branded challenge series built around the brand's product.</p></div>
+            </div>
+          </dd>
+          <dt>Why me</dt><dd>I have spent five years selling sports media to brands and agencies at Genius Sports.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="me">
+    <p class="eyebrow">About me</p>
+    <h2 id="me">Why I made this</h2>
+    <div class="two">
+      <div>
+        <h3>What I bring</h3>
+        <ul>
+          <li>Five years building the digital ads business at Genius Sports</li>
+          <li>Experience selling sports media to brands and agencies</li>
+          <li>Working knowledge of how official sports data powers live content and ads</li>
+        </ul>
+      </div>
+      <div>
+        <p>I believe athlete led media is changing sports media for the better. Jesser showed that a kid with a basketball and a camera can build something fans love as much as the league itself. JesserCo is turning that into a real company, and it would be a dream to help grow it.</p>
+      </div>
+    </div>
+  </section>
+  <div class="ask">
+    <p>I would love to walk you through this and hear what you are seeing from advertisers. Even a quick reply would mean a lot.</p>
+    <div class="contact">
+      <span>Kevin Weber</span>
+      <span class="phone" id="phone">(518) 469-5278</span>
+      <button type="button" id="copy">Copy number</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+
+  var btn = document.getElementById('copy');
+  var phone = document.getElementById('phone');
+  btn.addEventListener('click', function () {
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(phone);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected. Press copy';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone.textContent.trim()).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy number'; }, 1800);
+      }, selectIt);
+    } else { selectIt(); }
+  });
+})();
+</script>
+
+
+</body>
+</html>
