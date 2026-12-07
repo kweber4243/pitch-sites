@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shay Shay Media Revenue Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600&family=DM+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #fffcf6;
+  --ink: #1c1214;
+  --muted: #65585a;
+  --line: #ddd2c4;
+  --accent: #c9952f;      /* lounge gold */
+  --accent-ink: #1c1214;
+  --field: #7a1f2b;       /* club burgundy, secondary */
+  --note-bg: #f6e8c9;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #140d0f; --surface: #1e1517; --ink: #f1e9df; --muted: #b3a5a0; --line: #36282a;
+    --accent: #e0b04f; --accent-ink: #140d0f; --field: #e9939c; --note-bg: #3a2c14; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #140d0f; --surface: #1e1517; --ink: #f1e9df; --muted: #b3a5a0; --line: #36282a;
+  --accent: #e0b04f; --accent-ink: #140d0f; --field: #e9939c; --note-bg: #3a2c14; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 860px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.4rem, 6.5vw, 4rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.8vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--field); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 1.1rem; padding-block: 3rem; border-top: 1px solid var(--line); }
+
+/* Hero */
+.hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.25rem; border-top: none; }
+.hero h1 .mark { background: linear-gradient(transparent 58%, var(--accent) 58%, var(--accent) 92%, transparent 92%); padding-inline: .05em; }
+.lede { font-size: 1.15rem; color: var(--ink); }
+.from { display: flex; flex-wrap: wrap; gap: .4rem 1rem; color: var(--muted); font-size: .95rem; }
+.from strong { color: var(--ink); }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.stat { padding: 1rem 1.1rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { font-family: var(--display); font-size: 2.2rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: none; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* Timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .7rem; border-bottom: 1px dashed var(--line); }
+.timeline time { font-family: var(--mono); font-size: .8rem; color: var(--muted); padding-top: .2rem; }
+@media (max-width: 480px) { .timeline li { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Market */
+.market { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.market div { display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.market b { font-family: var(--display); font-size: 1.9rem; font-weight: 900; line-height: 1; color: var(--field); font-variant-numeric: tabular-nums; }
+.market span { font-size: .9rem; color: var(--muted); }
+.market.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 640px) { .market, .market.two-up { grid-template-columns: 1fr; } }
+
+/* Play cards */
+.plays { display: grid; gap: 1.25rem; }
+.play { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); padding: 1.4rem 1.5rem; display: grid; gap: .9rem; }
+.play header { display: grid; gap: .35rem; }
+.play dl { margin: 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .55rem 1rem; }
+.play dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+.play dd { margin: 0; min-width: 0; }
+.play.edge { border-left-color: var(--field); }
+.tag { justify-self: start; font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; background: var(--field); color: var(--surface); padding: .2rem .5rem; }
+@media (max-width: 560px) { .play dl { grid-template-columns: 1fr; gap: .1rem; } .play dd { margin-bottom: .6rem; } }
+.play dd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.play dd li b { font-weight: 600; }
+.buy { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .75rem; }
+.buy div { background: var(--bg); border: 1px solid var(--line); padding: .8rem .9rem; display: grid; gap: .25rem; align-content: start; min-width: 0; }
+.buy div b { font-family: var(--display); font-size: 1.1rem; text-transform: uppercase; letter-spacing: .01em; }
+.buy div p { font-size: .92rem; }
+@media (max-width: 560px) { .buy { grid-template-columns: 1fr; } }
+
+/* Calculator */
+.calc { background: var(--surface); border: 1px solid var(--line); padding: 1.5rem; display: grid; gap: 1.2rem; }
+.calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.calc label { display: grid; gap: .35rem; font-size: .85rem; color: var(--muted); }
+.calc input { font: 500 1.1rem var(--mono); color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .55rem .7rem; width: 100%; font-variant-numeric: tabular-nums; }
+.result { display: grid; gap: .2rem; }
+.result b { font-family: var(--display); font-size: 2.6rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.result span { font-size: .85rem; color: var(--muted); }
+@media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+
+/* Plan */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.plan li { border-top: 4px solid var(--ink); padding-top: .8rem; display: grid; gap: .4rem; align-content: start; min-width: 0; }
+.plan li b { font-family: var(--display); font-size: 1.3rem; text-transform: uppercase; }
+.plan ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+@media (max-width: 720px) { .plan { grid-template-columns: 1fr; } }
+
+/* About + note */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.two > div { display: grid; gap: .6rem; align-content: start; min-width: 0; }
+.two ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+.note { background: var(--note-bg); border: 1px dashed var(--accent); padding: .8rem 1rem; font-size: .9rem; }
+.note b { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: .2rem; }
+
+/* Ask */
+.ask { background: var(--ink); color: var(--bg); padding: 2rem 1.75rem; display: grid; gap: 1rem; margin-top: 3rem; }
+.ask h2 { color: var(--bg); }
+.ask p { color: var(--bg); opacity: .85; }
+.contact { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.phone { font: 500 1.3rem var(--mono); user-select: all; }
+.ask button { font: 600 .9rem var(--body); background: var(--accent); color: var(--accent-ink); border: none; padding: .55rem .9rem; cursor: pointer; }
+
+/* Sources */
+.sources ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.sources ol a { word-break: break-word; }
+.fine { font-size: .8rem; color: var(--muted); }
+.footer { margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) { .ask button { transition: transform .15s ease; } .ask button:hover { transform: translateY(-1px); } }
+
+/* Edit mode: only shown when the link ends in #edit */
+.editbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 2px solid var(--accent); box-shadow: 0 -6px 20px rgba(0,0,0,.12);
+  padding: .7rem max(16px, env(safe-area-inset-right, 0px)) calc(.7rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.editbar-inner { max-width: 860px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.editbar-status { flex: 1 1 14rem; min-width: 0; font-size: .85rem; color: var(--muted); }
+.editbar-status b { color: var(--ink); }
+.editbar button { font: 600 .85rem var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: .5rem .75rem; cursor: pointer; }
+.editbar button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.editbar button.danger { color: #b3261e; }
+body.editing { padding-bottom: 9rem; }
+body.editing [data-eid] { outline: 1px dashed var(--line); outline-offset: 3px; cursor: text; }
+body.editing [data-eid]:hover { outline-color: var(--accent); }
+body.editing [data-eid]:focus { outline: 2px solid var(--accent); }
+[data-eid].changed { background: var(--note-bg); }
+.editfab { position: fixed; z-index: 19; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  font: 600 .8rem var(--body); background: var(--surface); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .45rem .85rem; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.10); }
+.editfab:hover { color: var(--ink); border-color: var(--accent); }
+.delbox { display: none; position: absolute; top: 6px; right: 6px; z-index: 5; font: 600 .72rem var(--body); background: var(--surface); color: #b3261e; border: 1px solid var(--line); border-radius: 999px; padding: .15rem .6rem; cursor: pointer; }
+.delbox:hover { border-color: #b3261e; }
+body.editing [data-rid] { position: relative; }
+body.editing .delbox { display: inline-block; }
+body.editing [data-rid].removed { opacity: .4; outline: 1px dashed #b3261e; outline-offset: 3px; }
+body:not(.editing) [data-rid].removed { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Prepared by Kevin Weber</p>
+    <h1>New ad revenue plays for <span class="mark">Shay Shay Media</span></h1>
+    <p class="lede">Club Shay Shay is one of the biggest interview shows on YouTube, and Nightcap gives fans a home after every big game. New partners like DAZN and a Nightcap tour of HBCU campuses give brands even more to buy. Here is where I think the next ad dollars are.</p>
+    <p class="from"><span>From <strong>Kevin Weber</strong></span><span>5 years building the digital ads business at Genius Sports</span></p>
+  </header>
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><b>4.3M</b><span>Club Shay Shay YouTube subscribers, Nov 2026</span></div>
+    <div class="stat" role="listitem"><b>1.4B+</b><span>Lifetime views on Club Shay Shay's YouTube, Nov 2026</span></div>
+    <div class="stat" role="listitem"><b>10B+</b><span>YouTube impressions across the network in 2024, per the April 2025 Hawks announcement</span></div>
+    <div class="stat" role="listitem"><b>10M+</b><span>Followers across the network, per the same announcement</span></div>
+  </div>
+  <section aria-labelledby="where">
+    <p class="eyebrow">Where the business stands</p>
+    <h2 id="where">A network, not just a show</h2>
+    <ol class="timeline">
+      <li><time>Apr 2025</time><span>The Atlanta Hawks bring their official podcast, Hawks AF, onto the Shay Shay Media network</span></li>
+      <li><time>Aug 2026</time><span>Nightcap announces a tour of HBCU campuses for football season</span></li>
+      <li><time>Sep 2026</time><span>The tour opens at Prairie View A&amp;M</span></li>
+      <li><time>Nov 2026</time><span>DAZN partners with Shay Shay Media on boxing episodes of Club Shay Shay and Nightcap, plus custom shows for its pay-per-view fights</span></li>
+    </ol>
+    <p>Club Shay Shay, Nightcap, Club 520 and Hawks AF now sit under one roof. Every new partner, whether a team, a streamer or a campus tour, is something a brand can sponsor, on its own or as part of one bigger deal.</p>
+  </section>
+  <section aria-labelledby="market">
+    <p class="eyebrow">The market</p>
+    <h2 id="market">Advertisers are following fans to video</h2>
+    <div class="market two-up">
+      <div><b>700M hrs</b><span>Podcasts watched on YouTube on TV in one month of late 2025</span></div>
+      <div><b>$2.86B</b><span>US podcast ad revenue in 2025, up 17.6%</span></div>
+    </div>
+    <p>Fans now watch long conversations on their TVs, and the ad money is moving with them. Shay Shay Media makes exactly that kind of show, every week, at a size few independent networks can match.</p>
+  </section>
+  <section aria-labelledby="plays">
+    <p class="eyebrow">The opportunities</p>
+    <h2 id="plays">A few ideas for new ad revenue</h2>
+    <div class="plays">
+      <article class="play">
+        <header><h3>Fight week, presented by</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Turn the DAZN boxing work into a sponsor package for each big fight: a fighter sit-down on Club Shay Shay, a fight preview on Nightcap, and clips across social, all with one presenting partner.</dd>
+          <dt>Why now</dt><dd>The DAZN deal is brand new, and fight week already pulls a big audience. One brand owning every piece of it is easy to explain and easy to renew.</dd>
+          <dt>Who buys it</dt><dd>Energy drinks, men's grooming, sports nutrition, wireless and gaming.</dd>
+          <dt>First move</dt><dd>Sell the first fight-week package to one brand before DAZN's next pay-per-view.</dd>
+        </dl>
+      </article>
+      <article class="play">
+        <header><h3>A title partner for the Nightcap HBCU tour</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Sign one presenting partner for the whole tour: their name on every stop, on-site activations for students, and a tour series on YouTube after each show.</dd>
+          <dt>Why now</dt><dd>The tour started at Prairie View A&amp;M this fall, and more stops are still to come. Brands are spending to reach HBCU students and alumni, and few properties can offer a live show on campus plus a national audience online.</dd>
+          <dt>Who buys it</dt><dd>Banks and student banking, autos, wireless, sports apparel and big employers recruiting graduates.</dd>
+          <dt>First move</dt><dd>Package the next three stops as one deal and take it to two brands that already sponsor HBCU sports.</dd>
+        </dl>
+      </article>
+      <article class="play edge">
+        <span class="tag">Where my background helps</span>
+        <header><h3>Game-night moments powered by live sports data</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Nightcap talks about the games right after they end. Official live stats can turn that into recurring segments a brand can own, like a sponsored "stat of the night" with on-screen graphics.</dd>
+          <dt>Why now</dt><dd>Nightcap runs all through the NFL and NBA seasons, so a data segment can run every week and sell as one season-long deal.</dd>
+          <dt>Who buys it</dt><dd>Fantasy platforms, financial services, tech and telecom. If betting brands come in, keep them to clearly labeled segments.</dd>
+          <dt>Why me</dt><dd>I have spent five years at Genius Sports, where sports data and advertising meet. I know how these integrations are built and sold.</dd>
+        </dl>
+      </article>
+      <article class="play edge">
+        <span class="tag">Where my relationships help</span>
+        <header><h3>Open revenue from marketing agencies</h3></header>
+        <dl>
+          <dt>The idea</dt><dd>Sell the whole network to the media agencies that plan most big ad budgets. Club Shay Shay, Nightcap, Club 520 and Hawks AF together give buyers the scale they look for.</dd>
+          <dt>Why now</dt><dd>Agencies are moving more money into talent-led video and creators, and the network's size makes it a real line on their plans.</dd>
+          <dt>New categories</dt><dd>
+            <ul>
+              <li>Financial services and banking</li>
+              <li>Autos</li>
+              <li>Wireless and telecom</li>
+              <li>Men's grooming and style</li>
+              <li>Premium spirits</li>
+            </ul>
+          </dd>
+          <dt>The agencies</dt><dd>The holding companies (Omnicom, WPP, Publicis) who control big national TV and video budgets. Independent agencies like Horizon Media, Canvas Worldwide, PMG and Tinuiti move faster and often test new formats first. Multicultural agencies that plan budgets for Black audiences. Paid social agencies for clips packages.</dd>
+          <dt>How they buy</dt><dd>
+            <div class="buy">
+              <div><b>Network upfront</b><p>A guaranteed number of views across Club Shay Shay, Nightcap and Club 520 for the year.</p></div>
+              <div><b>Tentpole sponsorship</b><p>A brand owns one moment, like a DAZN fight week or the HBCU tour.</p></div>
+              <div><b>Custom content</b><p>Branded segments or a short series made with the shows.</p></div>
+            </div>
+          </dd>
+          <dt>Why me</dt><dd>I have spent five years selling sports media to brands and agencies at Genius Sports.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="me">
+    <p class="eyebrow">About me</p>
+    <h2 id="me">Why I made this</h2>
+    <div class="two">
+      <div>
+        <h3>What I bring</h3>
+        <ul>
+          <li>Five years building the digital ads business at Genius Sports</li>
+          <li>Experience selling sports media to brands and agencies</li>
+          <li>Working knowledge of how official sports data powers live content and ads</li>
+        </ul>
+      </div>
+      <div>
+        <p>I believe athlete led media is changing sports media for the better. Club Shay Shay showed how big a long, honest conversation can get, and Nightcap made game night feel like hanging out with friends. Shannon built a whole network out of that, and it would be a dream to help grow it.</p>
+      </div>
+    </div>
+  </section>
+  <div class="ask">
+    <p>I would love to walk you through this and hear what you are seeing from advertisers. Even a quick reply would mean a lot.</p>
+    <div class="contact">
+      <span>Kevin Weber</span>
+      <span class="phone" id="phone">(518) 469-5278</span>
+      <button type="button" id="copy">Copy number</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+
+  var btn = document.getElementById('copy');
+  var phone = document.getElementById('phone');
+  btn.addEventListener('click', function () {
+    function selectIt() {
+      var r = document.createRange(); r.selectNodeContents(phone);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected. Press copy';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(phone.textContent.trim()).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy number'; }, 1800);
+      }, selectIt);
+    } else { selectIt(); }
+  });
+})();
+</script>
+
+
+</body>
+</html>
