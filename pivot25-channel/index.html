@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pivot25 Productions Channel Partnerships</title>
+<meta name="description" content="One partner opens many. How Pivot25 Productions can sell through agencies, not just brand direct.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
+<style>
+:root {
+  --bg:#f4f6f2; --surface:#ffffff; --surface-2:#f0f1ee; --ink:#0f1512; --muted:#56615a;
+  --line:#d9ddd5; --accent:#8a5d00; --accent-ink:#ffffff; --pop:#e0a400; --tag:#fbf1d6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0b0f0d; --surface:#131916; --surface-2:#18201c; --ink:#ecf1ed; --muted:#9aa79f;
+    --line:#26302b; --accent:#f2b919; --accent-ink:#0b0f0d; --pop:#f2b919; --tag:#2e2a17;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0b0f0d; --surface:#131916; --surface-2:#18201c; --ink:#ecf1ed; --muted:#9aa79f;
+  --line:#26302b; --accent:#f2b919; --accent-ink:#0b0f0d; --pop:#f2b919; --tag:#2e2a17;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 "Manrope", system-ui, sans-serif; overflow-x: hidden; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header.hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+.kicker { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--accent); margin: 0 0 14px; }
+h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 5rem); line-height: .95; margin: 0 0 20px; letter-spacing: .01em; }
+h1 span { color: var(--accent); }
+.lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 62ch; margin: 0; color: var(--muted); }
+.lede strong { color: var(--ink); }
+
+/* flow diagram */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 10px; margin: 36px 0 0; }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.flow .node b { display: block; font-size: .95rem; }
+.flow .node small { color: var(--muted); font-size: .85rem; line-height: 1.4; display: block; margin-top: 2px; }
+.flow .node.hl { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.flow .arrow { align-self: center; color: var(--accent); font-weight: 800; font-size: 1.4rem; }
+@media (max-width: 720px) { .flow { grid-template-columns: 1fr; } .flow .arrow { transform: rotate(90deg); justify-self: center; line-height: 1; } }
+
+section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 24px; max-width: 66ch; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: inherit; font-weight: 700; font-size: .95rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+.tab .n { color: var(--muted); font-weight: 600; margin-left: 6px; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tab[aria-selected="true"] .n { color: inherit; opacity: .8; }
+.tab:focus-visible, .search:focus-visible, .card summary:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+.mobile-select { display: none; font: inherit; font-weight: 700; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+.search { font: inherit; flex: 1 1 220px; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+@media (max-width: 600px) { .tabs { display: none; } .mobile-select { display: block; } .search { flex-basis: 100%; } }
+
+.panel-intro { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; display: grid; gap: 6px; }
+.panel-intro b { font-size: 1.05rem; }
+.panel-intro p { margin: 0; color: var(--muted); }
+.panel-intro p strong { color: var(--ink); }
+
+.list { display: grid; gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card[open] { border-color: var(--accent); }
+.card summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; align-items: start; }
+.card summary::-webkit-details-marker { display: none; }
+.card .name { font-weight: 800; font-size: 1.08rem; }
+.card .what { color: var(--muted); font-size: .95rem; grid-column: 1; }
+.card .tag { grid-row: 1; grid-column: 2; font-size: .75rem; font-weight: 700; background: var(--tag); color: var(--accent); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.card .chev { grid-column: 2; grid-row: 2; justify-self: end; color: var(--accent); font-weight: 800; font-size: .85rem; }
+.card[open] .chev::after { content: "Hide"; }
+.card:not([open]) .chev::after { content: "Partnership idea +"; }
+.card .body { padding: 0 18px 18px; display: grid; gap: 12px; }
+.card .row { display: grid; grid-template-columns: 150px 1fr; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.card .row h4 { margin: 0; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.card .row p { margin: 0; }
+@media (max-width: 600px) { .card .row { grid-template-columns: 1fr; gap: 4px; } .card summary { grid-template-columns: 1fr; } .card .tag, .card .chev { grid-column: 1; grid-row: auto; justify-self: start; } }
+.empty { color: var(--muted); padding: 20px 0; }
+.toggle-all { font: inherit; font-weight: 700; font-size: .9rem; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 6px 0; }
+
+/* how it works */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.step .num { font-family: "Anton", Impact, sans-serif; font-size: 2rem; color: var(--accent); line-height: 1; }
+.step b { display: block; margin: 8px 0 4px; }
+.step p { margin: 0; color: var(--muted); font-size: .95rem; }
+@media (max-width: 720px) { .steps { grid-template-columns: 1fr; } }
+
+footer { padding: 48px 0 64px; display: grid; gap: 10px; }
+footer h2 { margin-bottom: 4px; }
+footer p { margin: 0; color: var(--muted); max-width: 62ch; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.contact a { font-weight: 800; color: var(--accent-ink); background: var(--accent); text-decoration: none; padding: 10px 18px; border-radius: 999px; }
+.contact span { font-weight: 700; padding: 10px 0; }
+.note { font-size: .82rem; color: var(--muted); }
+
+.panel[hidden], .card[hidden], .empty[hidden] { display: none !important; }
+.panel .list { margin-top: 10px; }
+.breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.bd { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 16px 18px; }
+.bd h3 { margin: 0 0 10px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.bd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.bd li { font-size: .93rem; line-height: 1.5; }
+.bd li b { display: block; }
+.bd li a { color: var(--accent); font-weight: 700; }
+.list-label { font-weight: 800; margin: 6px 0 10px; }
+.idea { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; margin: 0 0 18px; display: grid; gap: 14px; }
+.idea-kicker { margin: 0; font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.idea h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.05; }
+.idea-lede { margin: 0; color: var(--muted); max-width: 70ch; }
+.idea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.idea-grid > div, .idea-example, .idea-pilot { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.idea h4 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.idea ul, .idea ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+.idea li { font-size: .93rem; line-height: 1.5; }
+.idea-example p, .idea-pilot p { margin: 0; }
+.idea-pilot { border-color: var(--accent); }
+.econ { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; margin: 0 0 18px; display: grid; gap: 14px; }
+.econ h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.05; }
+.econ-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; }
+.opt.hl { border-color: var(--accent); }
+.opt h4 { margin: 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.flowlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flowlist li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: .93rem; line-height: 1.45; }
+.flowlist .amt { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.split { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.split th, .split td { text-align: left; padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.split th { width: 92px; font-weight: 800; }
+.scale { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 16px 18px; }
+.scale h4 { margin: 0 0 6px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: inherit; opacity: .85; }
+.scale p { margin: 0; font-size: 1.02rem; }
+.flowlist li { grid-template-columns: 104px 1fr; }
+.econ-why { margin: 0; }
+.agbox { margin-top: 14px; background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.agbox p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.econ-note { margin: 0; font-size: .82rem; color: var(--muted); }
+@media (max-width: 760px) { .econ-grid { grid-template-columns: 1fr; } .econ { padding: 18px; } .flowlist li { grid-template-columns: 80px 1fr; } }
+
+@media (max-width: 760px) { .idea-grid { grid-template-columns: 1fr; } .idea { padding: 18px; } }
+.agencies { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.agencies > summary { list-style: none; cursor: pointer; padding: 16px 18px; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.agencies > summary::-webkit-details-marker { display: none; }
+.agencies > summary::after { content: "Show +"; margin-left: auto; color: var(--accent); font-size: .85rem; }
+.agencies[open] > summary::after { content: "Hide"; }
+.agencies > summary .n { color: var(--muted); font-weight: 600; }
+.agencies .list { margin: 0; padding: 0 12px 12px; gap: 8px; }
+.card.arow { display: grid; grid-template-columns: 220px 1fr; gap: 4px 16px; padding: 12px 16px; border-radius: 10px; background: var(--surface-2); }
+.card.arow .name { font-weight: 800; }
+.card.arow .what { color: var(--muted); font-size: .95rem; grid-column: 2; grid-row: 1; }
+@media (max-width: 600px) { .card.arow { grid-template-columns: 1fr; } .card.arow .what { grid-column: 1; grid-row: auto; } }
+
+@media (max-width: 860px) { .breakdown { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">For Pivot25 Productions</p>
+  <h1>One partner<br><span>opens many.</span></h1>
+  <p class="lede"><strong>My idea is a channel sales team to complement direct brand sales. Each agency you sign up brings dozens of brands with budgets already set.</strong> The Pivot and The Pivot Sports with Ryan Clark reach football fans every week. Agencies are a way to sell beyond the brands you call directly. Here's who to go after, what they do, and what a partnership with each one could look like.</p>
+
+  <div class="flow" aria-label="How a channel partnership multiplies reach">
+    <div class="node"><b>Your shows</b><small>The Pivot and The Pivot Sports, with hosts Ryan Clark, Fred Taylor and Channing Crowder, plus the audience data behind them.</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node hl"><b>One agency partner</b><small>Independent media agencies, paid social agencies, multicultural agencies, experiential agencies.</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><b>Their whole client list</b><small>Many brands that want to reach NFL fans but don't buy creator-led shows at scale today.</small></div>
+  </div>
+</header>
+
+<section id="partners">
+  <h2>Who to go after</h2>
+  <p class="sub">Pick an agency type to see why they'd partner, how the money works, who to call, and a partnership idea built for them.</p>
+
+  <div class="controls">
+    <div class="tabs" role="tablist" aria-label="Agency type">
+      <button class="tab" type="button" role="tab" data-id="social" aria-selected="true">Paid social agencies<span class="n">12</span></button>
+      <button class="tab" type="button" role="tab" data-id="independent" aria-selected="false">Independent media agencies<span class="n">15</span></button>
+      <button class="tab" type="button" role="tab" data-id="experiential" aria-selected="false">Experiential agencies<span class="n">15</span></button>
+    </div>
+    <select class="mobile-select" aria-label="Agency type">
+      <option value="social">Paid social agencies (12)</option>
+      <option value="independent">Independent media agencies (15)</option>
+      <option value="experiential">Experiential agencies (15)</option>
+    </select>
+    <input class="search" type="search" placeholder="Search agencies" aria-label="Search agencies">
+  </div>
+
+  <button class="toggle-all" type="button" hidden="">Open all</button>
+  <p class="empty" hidden="">No agencies match that search.</p>
+  <div class="panel" data-id="social" data-label="Paid social agencies">
+    <div class="panel-intro"><b>Paid social agencies</b><p>They run Meta, TikTok, YouTube and Snap ads for brands all day. They're always hunting for creative that stops the scroll. <strong>The play: host-read integrations, sponsored clips and branded series from Pivot25 become an add-on line item inside campaigns they already manage.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>Their job is hitting performance goals for clients, and fresh creative is the biggest lever they have. Ryan Clark, Fred Taylor and Channing Crowder talking about a product to fans who trust them is new and performs well.</li><li>It's a new line item they can sell to clients they already have. More revenue per client, stronger relationships, and something different to show in pitches.</li><li>Low lift for them. Pivot25 handles the talent, the shows and the production. The agency keeps the client and the reporting.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The brand already has a paid social budget. The agency moves part of it to Pivot25 integrations and pays Pivot25 for them.</li><li>If the integrations perform, the agency puts more budget behind Pivot25 in the next campaign, and brings more brands in for future campaigns.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>VP or Head of Paid Social</b> Owns strategy and budget splits across clients. Decision maker.</li><li><b>Director of Creator or Influencer Partnerships</b> Sources and manages creator deals.</li><li><b>Group Account Director</b> Owns the client relationship and the upsell. Brings the idea to the brand and gets it approved.</li><li><b>Head of Creative Strategy</b> Decides which creative gets tested.</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Pivot Layer: a plug-in for every paid social campaign</h3>
+      <p class="idea-lede">Pivot25 builds a ready-to-buy menu of packages that any paid social agency can add to a client's campaign in days.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What Pivot25 brings</h4>
+          <ul>
+            <li><b>Packages by audience.</b> Host-read integrations, sponsored clips and short branded series, packaged by who they reach.</li>
+            <li><b>Audience data for every package.</b> Age, gender, location and interests, so the agency can show the client exactly who it reaches.</li>
+            <li><b>Set prices up front.</b> Each package has a fixed price per campaign, so it drops into a budget like any other line item.</li>
+            <li><b>A NFL calendar.</b> Packages tied to big moments - the NFL Draft, the start of the season, the playoffs, the Super Bowl. That timing allows for premium pricing.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How a campaign runs</h4>
+          <ol>
+            <li><b>Brief.</b> The agency sends the campaign goal, audience and dates.</li>
+            <li><b>Match.</b> Pivot25 sends the best fit package with its audience data.</li>
+            <li><b>Post.</b> The hosts read the brand in their own voice, and sponsored clips go out on Pivot25's channels, timed to the campaign.</li>
+            <li><b>Report.</b> Results land with the social agency: reach, engagement, clicks and promo code sales.</li>
+            <li><b>Renew.</b> Packages that perform get booked for the next campaign and offered to the agency's other clients.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>A truck brand runs a YouTube and Instagram campaign through its paid social agency during the NFL season. The agency adds a Pivot package: host reads on the shows plus sponsored clips. The agency reports the results next to the brand's ads. The package outperforms, so the brand books it again for the playoffs and the agency pitches the same package to its other clients.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: Pivot25's price is <b>$25,000 per integration</b> (a host read plus a sponsored clip). An agency books <b>8 integrations</b> for its client's campaign.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Sponsored integrations on Pivot25's channels</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$200,000</span><span>8 integrations at $25,000 each, labeled as paid partnerships on Pivot25's own channels. The brand reaches fans who already follow the shows.</span></li>
+            <li><span class="amt">$200,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $200,000 comes from:</b> the brand's paid social budget, which the agency already helps manage. Say it's $1,000,000 for the quarter. The agency puts $200,000 of it toward Pivot25, potentially moving money from regular paid social ads that aren't performing well. No new money needed.</p>
+            <p><b>How the agency benefits:</b> it acts as the middleman and adds its cut on top. Pivot25 costs $200,000, the agency bills the brand about $225,000, and keeps the $25,000 difference. And when the integrations do better than the brand's regular paid ads, the brand is happy and keeps the agency hired, and more campaigns follow.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Those clips run as ads people see while scrolling (paid ads)</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$200,000</span><span>Same 8 integrations.</span></li>
+            <li><span class="amt">+ $100,000</span><span>An ad rights fee (50% of the price) for permission to run the sponsored clips as ads for 60 days. They show up in people's feeds with a "Sponsored" label, reaching people who don't follow the shows yet.</span></li>
+            <li><span class="amt">$300,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $300,000 comes from:</b> the same paid social budget. The agency moves $300,000 to Pivot25, then puts more of the budget behind the clips as paid ads so millions more people see them.</p>
+            <p><b>How the agency benefits:</b> same middleman cut, on a bigger deal. Pivot25 costs $300,000, the agency bills the brand about $340,000, and keeps the $40,000 difference.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 5 agencies that each run 4 campaigns a year: <b>20 campaigns = $4 million to $6 million in new revenue</b>.</p>
+      </div>
+    </div>
+    <details class="agencies">
+      <summary>Top paid social agencies <span class="n">12</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">Tinuiti<!--r--></span><span class="what">Largest independent performance marketing agency in the US. Runs paid social, search and retail media for big consumer brands.<!--r--></span></div>
+        <div class="card arow"><span class="name">Brainlabs</span><span class="what">Data driven performance agency for paid search, paid social and programmatic.</span></div>
+        <div class="card arow"><span class="name">Jellyfish</span><span class="what">Global digital agency for media, creative.</span></div>
+        <div class="card arow"><span class="name">Power Digital</span><span class="what">Tech enabled growth agency running paid social and other channels for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Wpromote</span><span class="what">Independent performance agency for paid media, creative and data.</span></div>
+        <div class="card arow"><span class="name">NoGood</span><span class="what">Growth marketing agency known for TikTok.</span></div>
+        <div class="card arow"><span class="name">Common Thread Collective</span><span class="what">E-commerce growth agency for direct to consumer brands, heavy on Meta.</span></div>
+        
+        <div class="card arow"><span class="name">Disruptive Advertising</span><span class="what">Paid media agency for paid social, search and conversion work for mid size brands.</span></div>
+        <div class="card arow"><span class="name">Hawke Media</span><span class="what">Outsourced marketing team for startups and growth brands, including paid social.</span></div>
+        <div class="card arow"><span class="name">Socialfly</span><span class="what">Social media and influencer marketing agency for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Movers+Shakers</span><span class="what">Creative agency known for TikTok-first campaigns built around culture and music.</span></div>
+        <div class="card arow"><span class="name">Billion Dollar Boy</span><span class="what">Creator marketing agency that builds campaigns for global brands.</span></div>
+        
+      </div>
+    </details>
+  </div>
+  <div class="panel" data-id="independent" data-label="Independent media agencies" hidden>
+    <div class="panel-intro"><b>Independent media agencies</b><p>They plan and buy media for brands across every channel. They're not tied to a holding company, so they move fast and pitch new ideas to win business. <strong>The play: Pivot25's shows become a media line in the plan, priced and measured like any other buy.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>They compete with holding company agencies on ideas and speed. A creator-led sports offering helps them win new business.</li><li>Some clients want sports and cultural relevance without paying for a full league or team sponsorship. This gives them a sports tie-in at media scale.</li><li>Audience data makes the shows plannable. They can put Pivot25 in the media plan and defend the cost to the client like any other buy.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The brand's annual media plan pays for it. The agency adds Pivot25 as a line in the plan and books a season package.</li><li>Plans are set in the fall for the next year, so get in before planning season. Once you're in the plan, it renews every year and the agency brings more brands.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>Chief Investment Officer or Head of Investment</b> Negotiates and approves new media partners.</li><li><b>Chief Strategy Officer</b> Shapes how plans are built.</li><li><b>Head of Social or Partnerships</b> Runs the social and partnership part of plans and will manage the program day to day.</li><li><b>Group Media Director</b> Plans for specific brands. Target the ones on trucks and autos, beverage, apparel, financial services and other categories that want NFL fans.</li><li><b>Head of New Business</b> Always looking for a new edge to win pitches.</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Pivot Media Line: shows bought like media in the annual plan</h3>
+      <p class="idea-lede">Pivot25 packages its shows as a season-long media line that planners can drop into a brand's annual plan next to TV, digital, programmatic and social. Bought once, run all season, renewed every year.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What Pivot25 brings</h4>
+          <ul>
+            <li><b>Season packages.</b> Host reads, sponsored segments and clips sold for a full season, built like a media buy.</li>
+            <li><b>Planning data.</b> Audience size, demographics and how well each package matches the brand's target, so planners can compare it to any other line in the plan.</li>
+            <li><b>A season rate card.</b> Set prices with a committed number of integrations each month, so the line is easy to budget and approve.</li>
+            <li><b>Category exclusivity.</b> A brand can lock its category on a show for the season (the only bank, the only beverage), priced as a premium.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How it runs</h4>
+          <ol>
+            <li><b>Pitch.</b> Present next year's packages to the decision makers listed above.</li>
+            <li><b>Plan.</b> Planners add Pivot25 to client plans alongside TV, digital and social.</li>
+            <li><b>Book.</b> The agency books one season contract on the brand's behalf.</li>
+            <li><b>Run.</b> Integrations run all season, timed to the brand's TV and digital flights and the big NFL moments.</li>
+            <li><b>Report and renew.</b> Monthly results in the agency's format, then the campaign rolls into next year's plan.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>An independent agency is building next year's plan for a regional bank. It adds a season-long Pivot package, with the bank as the only financial brand on the shows. Integrations run around the start of the season, the playoffs and the Super Bowl, timed with the bank's TV spots. Results come in monthly, the bank renews in next year's plan, and the agency offers the same package to other clients, and the partnership grows.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: a season package of <b>40 integrations</b> across Pivot25's shows, at a season rate of <b>$20,000 per integration</b>.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Season package in the media plan</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$800,000</span><span>40 integrations at $20,000 each, spread across the season and timed to the brand's TV and digital ads.</span></li>
+            <li><span class="amt">$800,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $800,000 comes from:</b> the brand's annual media plan. Say the plan is $20,000,000 for the year. The agency puts $800,000 of it (4%) toward Pivot25, potentially moving money from TV or digital ads that aren't performing well. Or it could come from the paid social budget inside that plan. No new money needed.</p>
+            <p><b>How the agency benefits:</b> agencies usually earn a fee on the media they buy for a client. Pivot25 becomes one more line they buy and get paid on. And a sports offering helps them keep this client and win new ones.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Same package, with category exclusivity</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$800,000</span><span>Same 40 integrations.</span></li>
+            <li><span class="amt">+ $200,000</span><span>An exclusivity fee (25% of the package) so the brand is the only one in its category on the show for the season. For example, the only bank.</span></li>
+            <li><span class="amt">$1,000,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $1,000,000 comes from:</b> the same annual media plan. The brand pays more to keep competitors off the show it is building around.</p>
+            <p><b>How the agency benefits:</b> the same fee, on a bigger line. And locking a category for its client is a strong win the agency can point to at renewal time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 3 agencies that each put the package in 2 client plans: <b>6 season packages = $4.8 million to $6 million in new revenue</b>, and it renews every year.</p>
+      </div>
+    </div>
+    <details class="agencies">
+      <summary>Top independent media agencies <span class="n">15</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">PMG</span><span class="what">Independent digital agency with its own platform (Alli) for media buying and measurement.</span></div>
+        <div class="card arow"><span class="name">Horizon Media</span><span class="what">Largest independent media agency in the US, buying across TV, digital and social.</span></div>
+        <div class="card arow"><span class="name">Canvas Worldwide</span><span class="what">Independent media agency (part-owned by Innocean) planning and buying across channels.</span></div>
+        <div class="card arow"><span class="name">Crossmedia</span><span class="what">Independent media agency focused on accountable media and transparent buying.</span></div>
+        <div class="card arow"><span class="name">Mediasmith</span><span class="what">Independent media agency in San Francisco working with tech and consumer brands.</span></div>
+        <div class="card arow"><span class="name">Haworth Marketing + Media</span><span class="what">Independent media agency planning and buying for national brands.</span></div>
+        <div class="card arow"><span class="name">Butler/Till</span><span class="what">Employee-owned media agency with strong health and consumer practices.</span></div>
+        <div class="card arow"><span class="name">Mediassociates</span><span class="what">Independent media agency for regional and national brands, including healthcare and finance.</span></div>
+        <div class="card arow"><span class="name">Good Apple</span><span class="what">Independent media agency in New York known for accountable planning and buying.</span></div>
+        <div class="card arow"><span class="name">Rain the Growth Agency</span><span class="what">Direct response media agency built around measurable growth for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Noble People</span><span class="what">Independent media agency in New York for consumer and lifestyle brands.</span></div>
+        <div class="card arow"><span class="name">Media Matters Worldwide</span><span class="what">Independent media agency with a strong digital and performance focus.</span></div>
+        <div class="card arow"><span class="name">Novus Media</span><span class="what">Independent media agency in Minneapolis planning and buying across channels.</span></div>
+        <div class="card arow"><span class="name">Empower</span><span class="what">Independent media agency in Cincinnati for national consumer brands.</span></div>
+        <div class="card arow"><span class="name">Tombras</span><span class="what">Independent creative and media agency with deep sports and live-event work.</span></div>
+      </div>
+    </details>
+  </div>
+  <div class="panel" data-id="experiential" data-label="Experiential agencies" hidden>
+    <div class="panel-intro"><b>Experiential agencies</b><p>They build brand activations and event sponsorships. The event lasts a day; the content can last all season. <strong>The play: Pivot25's hosts appear at the activation and the shows cover it before, during and after, so the brand gets a digital presence around every event.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>Clients judge activations on reach beyond the people in the room. Agencies are under pressure to prove results, and show content turns a one-day event into weeks of reach they can report.</li><li>They already book talent for appearances. Adding show content before, during and after turns an appearance fee into content and reach.</li><li>It helps them win proposals. "Activation plus digital reach" beats an activation alone.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The money comes from the brand's sponsorship and activation budget, which is usually separate from its media budget.</li><li>The agency's production budget includes a talent line. Pivot25 sells a bundle of appearance plus content, priced above an appearance alone.</li><li>Agencies usually mark up talent and production costs, so a bigger bundle means more margin for them too.</li><li>The content feeds the agency's recap report. Strong numbers help the agency renew the sponsorship and bring Pivot25 back next year.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>Head of Talent or Talent Relations</b> Books talent for events today.</li><li><b>Group Account Director on sponsor clients</b> Owns the client and the proposal. Decides whether digital reach gets sold in.</li><li><b>Head of Sponsorship Strategy</b> Designs how brands use their sponsorships, and can make show content standard in every plan.</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Activation Content Crew: every event becomes a content campaign</h3>
+      <p class="idea-lede">Pivot25 sells its hosts and shows as a bundle: an appearance at the event plus content before, during and after. One day on site turns into weeks of reach online.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What Pivot25 brings</h4>
+          <ul>
+            <li><b>Hosts fans already know.</b> Ryan Clark, Fred Taylor and Channing Crowder, matched to the crowd the brand wants to reach.</li>
+            <li><b>One bundle price.</b> Appearance plus a set number of integrations and clips, so it drops into the talent line of the production budget.</li>
+            <li><b>Recap data.</b> Reach, engagement and clicks from every post and segment, ready for the agency's recap report.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How it runs</h4>
+          <ol>
+            <li><b>Brief.</b> The agency sends the event, city, date and audience.</li>
+            <li><b>Match.</b> Pivot25 sends the best fit hosts and content plan with audience data.</li>
+            <li><b>Before.</b> The shows tease the event and drive people to it.</li>
+            <li><b>Day of.</b> Hosts appear on site and post live from the activation.</li>
+            <li><b>After and renew.</b> Recap clips and results go into the agency's recap report, which helps renew the sponsorship next year.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>A beverage brand hosts a fan event during Super Bowl week through its experiential agency. The Pivot hosts appear on stage, the shows tease the event the week before, the hosts post live on the day, and recap clips run after. The agency's recap shows online reach far beyond the crowd in the room. The brand renews for next year, the agency offers the same bundle to other clients, and the partnership grows.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: a brand books <b>2 of Pivot25's hosts</b> for an event. The appearance fee is <b>$50,000 each</b>, and each integration or clip is <b>$25,000</b>.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Appearance only</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$100,000</span><span>2 appearances at $50,000 each. The brand reaches the people at the event.</span></li>
+            <li><span class="amt">$100,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $100,000 comes from:</b> the brand's sponsorship and activation budget, through the talent line in the agency's production budget. This is usually separate from the media budget.</p>
+            <p><b>How the agency benefits:</b> agencies usually mark up talent and production. Pivot25 costs $100,000, the agency bills the brand about $125,000, and keeps the $25,000 difference.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Appearance plus content before, during and after</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$100,000</span><span>Same 2 appearances.</span></li>
+            <li><span class="amt">+ $150,000</span><span>6 integrations and clips (before, during and after) at $25,000 each. The event reaches fans online, not just the people in the room.</span></li>
+            <li><span class="amt">$250,000</span><span>New revenue to Pivot25.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $250,000 comes from:</b> the same sponsorship and activation budget. Or the content could come from the brand's paid social budget, since it's social content.</p>
+            <p><b>How the agency benefits:</b> the same markup, on a bigger deal. Pivot25 costs $250,000, the agency bills the brand about $312,500, and keeps the $62,500 difference. And the content gives the agency strong numbers for its recap report, which helps renew the sponsorship.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 3 agencies that each run 5 events a year with Pivot25: <b>15 events = $3.75 million with content, vs. $1.5 million for appearances alone</b>.</p>
+      </div>
+    </div>
+    <details class="agencies">
+      <summary>Top experiential agencies <span class="n">15</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">GMR Marketing</span><span class="what">Sports, music and entertainment marketing agency running sponsorship activations (part of Omnicom).</span></div>
+        <div class="card arow"><span class="name">Momentum Worldwide</span><span class="what">Experiential agency creating brand experiences and sponsorship activations (part of IPG).</span></div>
+        <div class="card arow"><span class="name">Jack Morton</span><span class="what">Brand experience agency for live events, launches and sponsorships (part of IPG).</span></div>
+        <div class="card arow"><span class="name">MKTG</span><span class="what">Sports and entertainment marketing agency for activations and partnerships (part of dentsu).</span></div>
+        <div class="card arow"><span class="name">George P. Johnson</span><span class="what">Global experiential agency for conferences, product launches and brand events.</span></div>
+        <div class="card arow"><span class="name">Superfly</span><span class="what">Experience company behind major music festivals and brand experiences.</span></div>
+        <div class="card arow"><span class="name">Opus Agency</span><span class="what">Experiential agency for corporate events and brand experiences.</span></div>
+        <div class="card arow"><span class="name">Sparks</span><span class="what">Experiential marketing agency for brand activations and trade shows.</span></div>
+        <div class="card arow"><span class="name">Mirrorball</span><span class="what">New York experiential agency for pop-ups, launches and cultural moments.</span></div>
+        <div class="card arow"><span class="name">BMF</span><span class="what">Experiential agency for brand activations and cultural events.</span></div>
+        <div class="card arow"><span class="name">XA The Experiential Agency</span><span class="what">Independent experiential agency for events, sampling and brand activations.</span></div>
+        <div class="card arow"><span class="name">Legacy Marketing Partners</span><span class="what">Independent experiential agency in Chicago for events and mobile tours.</span></div>
+        <div class="card arow"><span class="name">Inspira Marketing</span><span class="what">Independent agency for sports sponsorship strategy and activation.</span></div>
+        <div class="card arow"><span class="name">Revolution</span><span class="what">Independent sports and entertainment marketing agency in Chicago.</span></div>
+        <div class="card arow"><span class="name">Factory 360</span><span class="what">Independent experiential agency in New York for brand events and activations.</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p class="sub">The same playbook runs across every channel.</p>
+  <div class="steps">
+    <div class="step"><div class="num">01</div><b>Package the shows</b><p>Group integrations by audience (age, gender, region) with the data to back it up, so an agency can slot it into a plan the way it buys any other media.</p></div>
+    <div class="step"><div class="num">02</div><b>Plug into what they already run</b><p>Don't ask agencies to invent a new budget. Make your shows an add on to the paid social, media plans and events they already sell.</p></div>
+    <div class="step"><div class="num">03</div><b>Repeat across their clients</b><p>Win one campaign, prove the results, and the agency brings the next brand. That's how one partner opens many.</p></div>
+  </div>
+</section>
+
+<footer>
+  <h2>Let's build it</h2>
+  <p>I spent five years building the digital ads business at Genius Sports, selling sports data and media to brands and their agencies. If this is interesting to you, let's connect!</p>
+  <div class="contact">
+    <a href="mailto:kweber4243@gmail.com?subject=Channel%20partnerships">Email Kevin</a>
+    <span>Kevin Weber · (518) 469-5278</span>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sel = document.querySelector('.mobile-select');
+  var search = document.querySelector('.search');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var toggleAll = document.querySelector('.toggle-all');
+  var empty = document.querySelector('.empty');
+  var current = panels[0] && panels[0].getAttribute('data-id');
+  function active() { return panels.filter(function (p) { return p.getAttribute('data-id') === current; })[0]; }
+  function select(id) {
+    current = id;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-id') === id ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-id') !== id; });
+    sel.value = id; toggleAll.textContent = 'Open all'; toggleAll.hidden = !active().querySelector('details.card'); filter();
+    try { sessionStorage.setItem('cp-tab', id); } catch (e) {}
+  }
+  function filter() {
+    var q = search.value.trim().toLowerCase(), shown = 0, p = active();
+    if (!p) return;
+    p.querySelectorAll('.card').forEach(function (c) { var hit = !q || c.textContent.toLowerCase().indexOf(q) > -1; c.hidden = !hit; if (hit) shown++; });
+    var tg = p.querySelector('.agencies'); if (tg && q) tg.open = true;
+    empty.hidden = shown > 0;
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.getAttribute('data-id')); }); });
+  sel.addEventListener('change', function () { select(sel.value); });
+  search.addEventListener('input', filter);
+  toggleAll.addEventListener('click', function () {
+    var open = toggleAll.textContent === 'Open all';
+    active().querySelectorAll('.card').forEach(function (d) { d.open = open; });
+    toggleAll.textContent = open ? 'Close all' : 'Open all';
+  });
+  var start = location.hash.replace('#', '');
+  if (!panels.some(function (p) { return p.getAttribute('data-id') === start; })) { try { start = sessionStorage.getItem('cp-tab') || ''; } catch (e) {} }
+  select(panels.some(function (p) { return p.getAttribute('data-id') === start; }) ? start : current);
+})();
+</script>
+</body>
+</html>
