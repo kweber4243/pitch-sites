@@ -8,7 +8,7 @@
 <meta name="description" content="One partner opens many. Who athlete and creator representation firms should sell to beyond brand direct, and what each partnership looks like.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
 <style>
 :root {
   --bg:#f4f6f2; --surface:#ffffff; --surface-2:#eef2ec; --ink:#0f1512; --muted:#56615a;
@@ -102,38 +102,384 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 .contact a { font-weight: 800; color: var(--accent-ink); background: var(--accent); text-decoration: none; padding: 10px 18px; border-radius: 999px; }
 .contact span { font-weight: 700; padding: 10px 0; }
 .note { font-size: .82rem; color: var(--muted); }
+
+.panel[hidden], .card[hidden], .empty[hidden] { display: none !important; }
+.panel .list { margin-top: 10px; }
+.breakdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 18px; }
+.bd { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 16px 18px; }
+.bd h3 { margin: 0 0 10px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.bd ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+.bd li { font-size: .93rem; line-height: 1.5; }
+.bd li b { display: block; }
+.bd li a { color: var(--accent); font-weight: 700; }
+.list-label { font-weight: 800; margin: 6px 0 10px; }
+.idea { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; margin: 0 0 18px; display: grid; gap: 14px; }
+.idea-kicker { margin: 0; font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.idea h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.05; }
+.idea-lede { margin: 0; color: var(--muted); max-width: 70ch; }
+.idea-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.idea-grid > div, .idea-example, .idea-pilot { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.idea h4 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.idea ul, .idea ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+.idea li { font-size: .93rem; line-height: 1.5; }
+.idea-example p, .idea-pilot p { margin: 0; }
+.idea-pilot { border-color: var(--accent); }
+.econ { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; margin: 0 0 18px; display: grid; gap: 14px; }
+.econ h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 3.2vw, 1.9rem); line-height: 1.05; }
+.econ-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.opt { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 12px; align-content: start; }
+.opt.hl { border-color: var(--accent); }
+.opt h4 { margin: 0; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.flowlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.flowlist li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: .93rem; line-height: 1.45; }
+.flowlist .amt { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.split { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.split th, .split td { text-align: left; padding: 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.split th { width: 92px; font-weight: 800; }
+.scale { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 16px 18px; }
+.scale h4 { margin: 0 0 6px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: inherit; opacity: .85; }
+.scale p { margin: 0; font-size: 1.02rem; }
+.flowlist li { grid-template-columns: 104px 1fr; }
+.econ-why { margin: 0; }
+.agbox { margin-top: 14px; background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
+.agbox p { margin: 0; font-size: .92rem; line-height: 1.5; }
+.econ-note { margin: 0; font-size: .82rem; color: var(--muted); }
+@media (max-width: 760px) { .econ-grid { grid-template-columns: 1fr; } .econ { padding: 18px; } .flowlist li { grid-template-columns: 80px 1fr; } }
+
+@media (max-width: 760px) { .idea-grid { grid-template-columns: 1fr; } .idea { padding: 18px; } }
+.agencies { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.agencies > summary { list-style: none; cursor: pointer; padding: 16px 18px; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+.agencies > summary::-webkit-details-marker { display: none; }
+.agencies > summary::after { content: "Show +"; margin-left: auto; color: var(--accent); font-size: .85rem; }
+.agencies[open] > summary::after { content: "Hide"; }
+.agencies > summary .n { color: var(--muted); font-weight: 600; }
+.agencies .list { margin: 0; padding: 0 12px 12px; gap: 8px; }
+.card.arow { display: grid; grid-template-columns: 220px 1fr; gap: 4px 16px; padding: 12px 16px; border-radius: 10px; background: var(--surface-2); }
+.card.arow .name { font-weight: 800; }
+.card.arow .what { color: var(--muted); font-size: .95rem; grid-column: 2; grid-row: 1; }
+@media (max-width: 600px) { .card.arow { grid-template-columns: 1fr; } .card.arow .what { grid-column: 1; grid-row: auto; } }
+
+@media (max-width: 860px) { .breakdown { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header class="hero">
-  <p class="kicker">For athlete and creator representation firms</p>
+  <p class="kicker">Forr athlete and creator representation firms</p>
   <h1>One partner<br><span>opens many.</span></h1>
-  <p class="lede">You already sell brand deals direct. Great. But most of the ad market doesn't buy that way. It buys through agencies, and <strong>each agency you sign up brings dozens of brands with budgets already set.</strong> Here's who to go after, what they do, and what a partnership with each one could look like.</p>
+  <p class="lede"><strong>My idea is channel sales team to compliment direct brand sales. Each agency you sign up brings dozens of brands with budgets already set.</strong> Here's who to go after, what they do, and what a partnership with each one could look like.</p>
 
   <div class="flow" aria-label="How a channel partnership multiplies reach">
-    <div class="node"><b>Your roster</b><small>Athletes and creators, plus the audience data behind them</small></div>
+    <div class="node"><b>Your roster</b><small>Athletes and creators, plus the audience data behind them.</small></div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div class="node hl"><b>One agency partner</b><small>Paid social, independent media or experiential</small></div>
+    <div class="node hl"><b>One agency partner</b><small>Independent media agencies, paid social agencies, multicultural agencies, experiential agencies.</small></div>
     <div class="arrow" aria-hidden="true">→</div>
-    <div class="node"><b>Their whole client list</b><small>Many brands, existing campaigns, budgets already approved</small></div>
+    <div class="node"><b>Their whole client list</b><small>Many brands with appetite for athlete/creator storytelling that they currently do not get at scale.</small></div>
   </div>
 </header>
 
 <section id="partners">
   <h2>Who to go after</h2>
-  <p class="sub">Pick a channel. Tap any agency to see a partnership idea.</p>
+  <p class="sub">Pick an agency type to see why they'd partner, how the money works, who to call, and a partnership idea built for them.</p>
 
   <div class="controls">
-    <div class="tabs" role="tablist" aria-label="Agency type"></div>
-    <select class="mobile-select" aria-label="Agency type"></select>
+    <div class="tabs" role="tablist" aria-label="Agency type">
+      <button class="tab" type="button" role="tab" data-id="social" aria-selected="true">Paid social agencies<span class="n">12</span></button>
+      <button class="tab" type="button" role="tab" data-id="independent" aria-selected="false">Independent media agencies<span class="n">15</span></button>
+      <button class="tab" type="button" role="tab" data-id="experiential" aria-selected="false">Experiential agencies<span class="n">15</span></button>
+    </div>
+    <select class="mobile-select" aria-label="Agency type">
+      <option value="social">Paid social agencies (12)</option>
+      <option value="independent">Independent media agencies (15)</option>
+      <option value="experiential">Experiential agencies (15)</option>
+    </select>
     <input class="search" type="search" placeholder="Search agencies" aria-label="Search agencies">
   </div>
 
-  <div class="panel-intro" id="panel-intro"></div>
-  <button class="toggle-all" type="button">Open all</button>
-  <div class="list" id="list" role="tabpanel"></div>
+  <button class="toggle-all" type="button" hidden="">Open all</button>
+  <p class="empty" hidden="">No agencies match that search.</p>
+  <div class="panel" data-id="social" data-label="Paid social agencies">
+    <div class="panel-intro"><b>Paid social agencies</b><p>They run Meta, TikTok, YouTube and Snap ads for brands all day. They're always hunting for creative that stops the scroll. <strong>The play: athlete and creator sponsored posts or branded content series become an add-on line item inside campaigns they already manage.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>Their job is hitting performance goals for clients, and fresh creative is the biggest lever they have. Athlete posts are new and perform well.</li><li>It's a new line item they can sell to clients they already have. More revenue per client, stronger relationships, and something different to show in pitches.</li><li>Low lift for them. The rep firm handles finding talent, contracts and briefing. The agency keeps the client and the reporting.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The brand already has a paid social budget. The agency moves part of it to athlete posts and pays the athlete rep firm for them.</li><li>If the posts perform, the agency puts more budget behind athletes in the next campaign, and brings more brands in for future campaigns.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>VP or Head of Paid Social</b> Owns strategy and budget splits across clients. Decision maker.</li><li><b>Director of Creator or Influencer Partnerships</b> Sources and manages talent.</li><li><b>Group Account Director</b> Owns the client relationship and the upsell. Brings the idea to the brand and gets it approved.</li><li><b>Head of Creative Strategy</b> Decides which creative gets tested.&nbsp;</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Athlete Layer: a plug-in for every paid social campaign</h3>
+      <p class="idea-lede">The rep firm builds a ready-to-buy menu of athlete "pods" that any paid social agency can add to a client's campaign in days.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What the rep firm brings</h4>
+          <ul>
+            <li><b>Athlete pods by audience.</b> Groups of 3 to 5 athletes and/or creators packaged by who they reach - Gen Z hoops fans, women's sports fans, fitness enthusiast, etc.</li>
+            <li><b>Audience data for every pod.</b> Age, gender, location and interests, so the agency can show the client exactly who the pod reaches.</li>
+            <li><b>Set prices up front.</b> Each pod has a fixed price per campaign, so it drops into a budget like any other line item.</li>
+            <li><b>A sports calendar.</b> Pods tied to big moments - the draft, March Madness, WNBA season, NFL playoffs. That timing allows for premium pricing.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How a campaign runs</h4>
+          <ol>
+            <li><b>Brief.</b> The agency sends the campaign goal, audience and dates.</li>
+            <li><b>Match.</b>&nbsp;The rep firm sends the best fit pod with its audience data.</li>
+            <li><b>Post.</b> Athletes post sponsored content in their own voice, timed to the campaign.</li>
+            <li><b>Report.</b> Results land with the social agency: reach, engagement, clicks and promo code sales.</li>
+            <li><b>Renew.</b> Pods that perform get booked for the next campaign and offered to the agency's other clients.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>A sports drink brand runs a summer TikTok and Instagram campaign through its paid social agency. The agency adds a WNBA pod of four players during the season. The players post game-day routines with the drink, and the agency reports their results next to the brand's ads. The pod outperforms, so the brand books it again for the playoffs and the agency pitches the same pod to its apparel clients.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: your athlete's price is <b>$25,000 per post</b>. An agency books 4 of your athletes for its client's campaign, 2 posts each.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Sponsored posts on their own pages</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$200,000</span><span>8 posts at $25,000 each, labeled "Paid partnership" on the athletes' own pages. The brand reaches millions of fans who already follow your athletes.</span></li>
+            <li><span class="amt">$40,000</span><span>Your 20% commission.</span></li>
+            <li><span class="amt">$160,000</span><span>Your athletes get paid, $40,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $200,000 comes from:</b> the brand's paid social budget, which the agency already helps manage. Say it's $1,000,000 for the quarter. The agency puts $200,000 of it toward your athletes, potentially moving money from regular paid social ads that aren't performing well. No new money needed.</p>
+            <p><b>How the agency benefits:</b> it acts as the middleman and adds its cut on top. Your athletes cost $200,000, the agency bills the brand about $225,000, and keeps the $25,000 difference. And when the athlete posts do better than the brand's regular paid ads, the brand is happy and keeps the agency hired, and more campaigns to follow.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Those posts run as ads people see while scrolling (paid ads)</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$200,000</span><span>Same 8 posts.</span></li>
+            <li><span class="amt">+ $100,000</span><span>An ad rights fee (50% of the post price) for permission to run the athletes' posts as ads for 60 days. They show up in people's feeds with the athlete's name and a "Sponsored" label, reaching people who don't follow the athlete.</span></li>
+            <li><span class="amt">$60,000</span><span>Your 20% commission, on $300,000.</span></li>
+            <li><span class="amt">$240,000</span><span>Your athletes get paid, $60,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $300,000 comes from:</b> the same paid social budget. The agency moves $300,000 to your athletes, then puts more of the budget behind the posts as paid ads so millions more people see them.</p>
+            <p><b>How the agency benefits:</b> same middleman cut, on a bigger deal. Your athletes cost $300,000, the agency bills the brand about $340,000, and keeps the $40,000 difference.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 5 agencies that each run 4 campaigns a year: <b>20 campaigns = $800,000 to $1.2 million in new commission</b>.</p>
+      </div>
+      <p class="econ-note">Hypothetical numbers.</p>
+    </div>
+    <details class="agencies">
+      <summary>Top paid social agencies <span class="n">12</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">Tinuiti<!--r--></span><span class="what">Largest independent performance marketing agency in the US. Runs paid social, search and retail media for big consumer brands.<!--r--></span></div>
+        <div class="card arow"><span class="name">Brainlabs</span><span class="what">Data driven performance agency for paid search, paid social and programmatic.</span></div>
+        <div class="card arow"><span class="name">Jellyfish</span><span class="what">Global digital agency for media, creative.</span></div>
+        <div class="card arow"><span class="name">Power Digital</span><span class="what">Tech enabled growth agency running paid social and other channels for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Wpromote</span><span class="what">Independent performance agency for paid media, creative and data.</span></div>
+        <div class="card arow"><span class="name">NoGood</span><span class="what">Growth marketing agency known for TikTok.</span></div>
+        <div class="card arow"><span class="name">Common Thread Collective</span><span class="what">E-commerce growth agency for direct to consumer brands, heavy on Meta.</span></div>
+        
+        <div class="card arow"><span class="name">Disruptive Advertising</span><span class="what">Paid media agency for paid social, search and conversion work for mid size brands.</span></div>
+        <div class="card arow"><span class="name">Hawke Media</span><span class="what">Outsourced marketing team for startups and growth brands, including paid social.</span></div>
+        <div class="card arow"><span class="name">Socialfly</span><span class="what">Social media and influencer marketing agency for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Movers+Shakers</span><span class="what">Creative agency known for TikTok-first campaigns built around culture and music.</span></div>
+        <div class="card arow"><span class="name">Billion Dollar Boy</span><span class="what">Creator marketing agency that builds campaigns for global brands.</span></div>
+        
+      </div>
+    </details>
+  </div>
+  <div class="panel" data-id="independent" data-label="Independent media agencies" hidden="">
+    <div class="panel-intro"><b>Independent media agencies</b><p>They plan and buy media for brands across every channel. They're not tied to a holding company, so they move fast and pitch new ideas to win business. <strong>The play: athletes and creators become a media line in the plan, priced and measured like any other buy.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>They compete with holding company agencies on ideas and speed. A sports talent offering, without a holding company's in-house talent firm attached, helps them win new business. Proof it's happening at the hold co level: <a href="https://www.publicisgroupe.com/en/news/press-releases/publicis-sports-and-travis-kelce-s-tekta-join-forces-to-reimagine-the-future-of-nil-marketing" target="_blank" rel="noopener">Publicis Sports x Travis Kelce's Tekta</a>. Proof it's happening with independents: <a href="https://www.axios.com/2019/12/03/athletes-brands-wasserman-giant-spoon" target="_blank" rel="noopener">Giant Spoon x Wasserman</a>. It's from 2019, but it's a great example of what this could look like. Wasserman brought the athletes and audience data, and Giant Spoon brought the brand clients.</li><li>Some clients want sports and cultural relevance without paying for a full endorsement. This gives them a sports tie-in at media scale.</li><li>Audience data makes talent plannable. They can put athletes or creators in the media plan and defend the cost to the client like any other buy.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The brand's annual media plan pays for it. The agency adds athletes or creators as a line in the plan and books a season package with your firm.</li><li>Plans are set in the fall for the next year, so get in before planning season. Once you're in the plan, it renews every year and the agency brings more brands.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>Chief Investment Officer or Head of Investment</b> Negotiates and approves new media partners.</li><li><b>Chief Strategy Officer</b> Shapes how plans are built.</li><li><b>Head of Social or Partnerships</b> Runs the social and partnership part of plans and will manage the program day to day.</li><li><b>Group Media Director</b> Plans for specific brands. Target the ones on sports, beverage, apparel and other categories that want sports fans.</li><li><b>Head of New Business</b> Always looking for a new edge to win pitches.</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Athlete &amp; Creator Media Line: athletes and creators bought like media in the annual plan</h3>
+      <p class="idea-lede">The rep firm packages its roster as a season-long media line that planners can drop into a brand's annual plan next to TV, digital, programmatic and social. Bought once, run all season, renewed every year.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What the rep firm brings</h4>
+          <ul>
+            <li><b>Season packages by audience.</b> Groups of athletes and creators sold for a full season, built like a media buy.</li>
+            <li><b>Planning data.</b> Audience size, demographics and how well each package matches the brand's target, so planners can compare it to any other line in the plan.</li>
+            <li><b>A season rate card.</b> Set prices with a committed number of posts each month, so the line is easy to budget and approve.</li>
+            <li><b>Category exclusivity.</b> A brand can lock its category on a package for the season (the only bank, the only beverage), priced as a premium.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How it runs</h4>
+          <ol>
+            <li><b>Pitch.</b> Present next year's packages to the decision makers listed above.</li>
+            <li><b>Plan.</b> Planners add the athlete and creator line to client plans alongside TV, digital and social.</li>
+            <li><b>Book.</b> The agency books one season contract on the brand's behalf.</li>
+            <li><b>Run.</b> Athletes or creators post all season, timed to the brand's TV and digital flights and the big sports moments.</li>
+            <li><b>Report and renew.</b> Monthly results in the agency's format, then the campaign rolls into next year's plan.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>An independent agency is building next year's plan for a regional bank. It adds a season-long package of NBA and WNBA players from the bank's home markets, with the bank as the only financial brand on the package. The players post around home games and the playoffs, timed with the bank's TV spots. Results come in monthly, the bank renews in next year's plan, and the agency offers the same package to other clients, and the partnership grows.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: a season package of <b>4 of your athletes or creators, 10 posts each</b>, at a season rate of <b>$20,000 per post</b>.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Season package in the media plan</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$800,000</span><span>40 posts at $20,000 each, spread across the season and timed to the brand's TV and digital ads.</span></li>
+            <li><span class="amt">$160,000</span><span>Your 20% commission.</span></li>
+            <li><span class="amt">$640,000</span><span>Your athletes or creators get paid, $160,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $800,000 comes from:</b> the brand's annual media plan. Say the plan is $20,000,000 for the year. The agency puts $800,000 of it (4%) toward your athletes or creators, potentially moving money from TV or digital ads that aren't performing well. Or it could come from the paid social budget inside that plan. No new money needed.</p>
+            <p><b>How the agency benefits:</b> agencies usually earn a fee on the media they buy for a client. Your athletes or creators become one more line they buy and get paid on. And a sports offering helps them keep this client and win new ones.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Same package, with category exclusivity</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$800,000</span><span>Same 40 posts.</span></li>
+            <li><span class="amt">+ $200,000</span><span>An exclusivity fee (25% of the package) so the brand is the only one in its category on these athletes or creators for the season. For example, the only bank.</span></li>
+            <li><span class="amt">$200,000</span><span>Your 20% commission, on $1,000,000.</span></li>
+            <li><span class="amt">$800,000</span><span>Your athletes or creators get paid, $200,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $1,000,000 comes from:</b> the same annual media plan. The brand pays more to keep competitors off the athletes or creators it is building around.</p>
+            <p><b>How the agency benefits:</b> the same fee, on a bigger line. And locking a category for its client is a strong win the agency can point to at renewal time.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 3 agencies that each put the package in 2 client plans: <b>6 season packages = $960,000 to $1.2 million in new commission</b>, and it renews every year.</p>
+      </div>
+    </div>
+    <details class="agencies">
+      <summary>Top independent media agencies <span class="n">15</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">PMG</span><span class="what">Independent digital agency with its own platform (Alli) for media buying and measurement.</span></div>
+        <div class="card arow"><span class="name">Horizon Media</span><span class="what">Largest independent media agency in the US, buying across TV, digital and social.</span></div>
+        <div class="card arow"><span class="name">Canvas Worldwide</span><span class="what">Independent media agency (part-owned by Innocean) planning and buying across channels.</span></div>
+        <div class="card arow"><span class="name">Crossmedia</span><span class="what">Independent media agency focused on accountable media and transparent buying.</span></div>
+        <div class="card arow"><span class="name">Mediasmith</span><span class="what">Independent media agency in San Francisco working with tech and consumer brands.</span></div>
+        <div class="card arow"><span class="name">Haworth Marketing + Media</span><span class="what">Independent media agency planning and buying for national brands.</span></div>
+        <div class="card arow"><span class="name">Butler/Till</span><span class="what">Employee-owned media agency with strong health and consumer practices.</span></div>
+        <div class="card arow"><span class="name">Mediassociates</span><span class="what">Independent media agency for regional and national brands, including healthcare and finance.</span></div>
+        <div class="card arow"><span class="name">Good Apple</span><span class="what">Independent media agency in New York known for accountable planning and buying.</span></div>
+        <div class="card arow"><span class="name">Rain the Growth Agency</span><span class="what">Direct response media agency built around measurable growth for consumer brands.</span></div>
+        <div class="card arow"><span class="name">Noble People</span><span class="what">Independent media agency in New York for consumer and lifestyle brands.</span></div>
+        <div class="card arow"><span class="name">Media Matters Worldwide</span><span class="what">Independent media agency with a strong digital and performance focus.</span></div>
+        <div class="card arow"><span class="name">Novus Media</span><span class="what">Independent media agency in Minneapolis planning and buying across channels.</span></div>
+        <div class="card arow"><span class="name">Empower</span><span class="what">Independent media agency in Cincinnati for national consumer brands.</span></div>
+        <div class="card arow"><span class="name">Tombras</span><span class="what">Independent creative and media agency with deep sports and live-event work.</span></div>
+      </div>
+    </details>
+  </div>
+  <div class="panel" data-id="experiential" data-label="Experiential agencies" hidden="">
+    <div class="panel-intro"><b>Experiential agencies</b><p>They build brand activations and event sponsorships. The event lasts a day; the content can last all season. <strong>The play: athletes post before, during and after an activation, so the brand gets a digital presence around every event.</strong></p></div>
+    <div class="breakdown">
+      <div class="bd"><h3>Why they say yes</h3><ul><li>Clients judge activations on reach beyond the people in the room. Agencies are under pressure to prove results, and athlete posts turn a one-day event into weeks of reach they can report.</li><li>They already book athletes for appearances. Adding posts before, during and after turns an appearance fee into content and reach.</li><li>It helps them win proposals. "Activation plus digital reach" beats an activation alone.</li></ul></div>
+      <div class="bd"><h3>How the money flows</h3><ul><li>The money comes from the brand's sponsorship and activation budget, which is usually separate from its media budget.</li><li>The agency's production budget includes a talent line. The rep firm sells a bundle of appearance plus posts, priced above an appearance alone.</li><li>Agencies usually mark up talent and production costs, so a bigger talent bundle means more margin for them too.</li><li>The posts feed the agency's recap report. Strong numbers help the agency renew the sponsorship and bring the athlete back next year.</li></ul></div>
+      <div class="bd"><h3>Who to target and why</h3><ul><li><b>Head of Talent or Talent Relations</b> Books athletes for events today.</li><li><b>Group Account Director on sponsor clients</b> Owns the client and the proposal. Decides whether digital reach gets sold in.</li><li><b>Head of Sponsorship Strategy</b> Designs how brands use their sponsorships, and can make athlete content standard in every plan.</li></ul></div>
+    </div>
+    <div class="idea">
+      <p class="idea-kicker">Partnership idea</p>
+      <h3>The Activation Content Crew: every event becomes a content campaign</h3>
+      <p class="idea-lede">The rep firm sells athletes and creators as a bundle: an appearance at the event plus posts before, during and after. One day on site turns into weeks of reach online.</p>
+      <div class="idea-grid">
+        <div>
+          <h4>What the rep firm brings</h4>
+          <ul>
+            <li><b>Event ready talent by audience.</b> Athletes and creators matched to the crowd the brand wants to reach.</li>
+            <li><b>One bundle price.</b> Appearance plus a set number of posts, so it drops into the talent line of the production budget.</li>
+            <li><b>Recap data.</b> Reach, engagement and clicks from every post, ready for the agency's recap report.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How it runs</h4>
+          <ol>
+            <li><b>Brief.</b> The agency sends the event, city, date and audience.</li>
+            <li><b>Match.</b> The rep firm sends the best fit athletes or creators with their audience data.</li>
+            <li><b>Before.</b> Athletes or creators post to build buzz and drive people to the event.</li>
+            <li><b>Day of.</b> They appear on site and post live from the activation.</li>
+            <li><b>After and renew.</b> Recap posts and results go into the agency's recap report, which helps renew the sponsorship next year.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="idea-example">
+        <h4>Example</h4>
+        <p>A beverage brand sponsors a college football tailgate tour through its experiential agency. At each stop, a local athlete or creator appears, posts the week before to tell fans where to find the tour, posts live on game day, and shares a recap after. The agency's recap shows online reach far beyond the crowd at the tailgate. The brand renews the tour, the agency offers the same bundle to other clients, and the partnership grows.</p>
+      </div>
+    </div>
+    <div class="econ">
+      <p class="idea-kicker">The economics</p>
+      <h3>How the money works</h3>
+      <p class="idea-lede">Hypothetical: a brand books <b>2 of your athletes or creators</b> for an event. The appearance fee is <b>$50,000 each</b>, and each post is <b>$25,000</b>.</p>
+      <div class="econ-grid">
+        <div class="opt">
+          <h4>Option 1: Appearance only</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$100,000</span><span>2 appearances at $50,000 each. The brand reaches the people at the event.</span></li>
+            <li><span class="amt">$20,000</span><span>Your 20% commission.</span></li>
+            <li><span class="amt">$80,000</span><span>Your athletes or creators get paid, $40,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $100,000 comes from:</b> the brand's sponsorship and activation budget, through the talent line in the agency's production budget. This is usually separate from the media budget.</p>
+            <p><b>How the agency benefits:</b> agencies usually mark up talent and production. Your athletes or creators cost $100,000, the agency bills the brand about $125,000, and keeps the $25,000 difference.</p>
+          </div>
+        </div>
+        <div class="opt hl">
+          <h4>Option 2: Appearance plus posts before, during and after</h4>
+          <ol class="flowlist">
+            <li><span class="amt">$100,000</span><span>Same 2 appearances.</span></li>
+            <li><span class="amt">+ $150,000</span><span>3 posts each (before, during and after) at $25,000 each. The event reaches fans online, not just the people in the room.</span></li>
+            <li><span class="amt">$50,000</span><span>Your 20% commission, on $250,000.</span></li>
+            <li><span class="amt">$200,000</span><span>Your athletes or creators get paid, $100,000 each.</span></li>
+          </ol>
+          <div class="agbox">
+            <p><b>Where the $250,000 comes from:</b> the same sponsorship and activation budget. Or the posts could come from the brand's paid social budget, since they're social content.</p>
+            <p><b>How the agency benefits:</b> the same markup, on a bigger deal. Your athletes or creators cost $250,000, the agency bills the brand about $312,500, and keeps the $62,500 difference. And the posts give the agency strong numbers for its recap report, which helps renew the sponsorship.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scale">
+        <h4>Now multiply it</h4>
+        <p>Sign 3 agencies that each run 5 events a year with your talent: <b>15 events = $750,000 in commission with posts, vs. $300,000 for appearances alone</b>.</p>
+      </div>
+    </div>
+    <details class="agencies">
+      <summary>Top experiential agencies <span class="n">15</span></summary>
+      <div class="list">
+        <div class="card arow"><span class="name">GMR Marketing</span><span class="what">Sports, music and entertainment marketing agency running sponsorship activations (part of Omnicom).</span></div>
+        <div class="card arow"><span class="name">Momentum Worldwide</span><span class="what">Experiential agency creating brand experiences and sponsorship activations (part of IPG).</span></div>
+        <div class="card arow"><span class="name">Jack Morton</span><span class="what">Brand experience agency for live events, launches and sponsorships (part of IPG).</span></div>
+        <div class="card arow"><span class="name">MKTG</span><span class="what">Sports and entertainment marketing agency for activations and partnerships (part of dentsu).</span></div>
+        <div class="card arow"><span class="name">George P. Johnson</span><span class="what">Global experiential agency for conferences, product launches and brand events.</span></div>
+        <div class="card arow"><span class="name">Superfly</span><span class="what">Experience company behind major music festivals and brand experiences.</span></div>
+        <div class="card arow"><span class="name">Opus Agency</span><span class="what">Experiential agency for corporate events and brand experiences.</span></div>
+        <div class="card arow"><span class="name">Sparks</span><span class="what">Experiential marketing agency for brand activations and trade shows.</span></div>
+        <div class="card arow"><span class="name">Mirrorball</span><span class="what">New York experiential agency for pop-ups, launches and cultural moments.</span></div>
+        <div class="card arow"><span class="name">BMF</span><span class="what">Experiential agency for brand activations and cultural events.</span></div>
+        <div class="card arow"><span class="name">XA The Experiential Agency</span><span class="what">Independent experiential agency for events, sampling and brand activations.</span></div>
+        <div class="card arow"><span class="name">Legacy Marketing Partners</span><span class="what">Independent experiential agency in Chicago for events and mobile tours.</span></div>
+        <div class="card arow"><span class="name">Inspira Marketing</span><span class="what">Independent agency for sports sponsorship strategy and activation.</span></div>
+        <div class="card arow"><span class="name">Revolution</span><span class="what">Independent sports and entertainment marketing agency in Chicago.</span></div>
+        <div class="card arow"><span class="name">Factory 360</span><span class="what">Independent experiential agency in New York for brand events and activations.</span></div>
+      </div>
+    </details>
+  </div>
 </section>
 
 <section>
@@ -141,149 +487,57 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
   <p class="sub">The same playbook runs across every channel.</p>
   <div class="steps">
     <div class="step"><div class="num">01</div><b>Package the roster</b><p>Group talent by audience (sport, age, gender, region) with the data to back it up, so an agency can slot it into a plan the way it buys any other media.</p></div>
-    <div class="step"><div class="num">02</div><b>Plug into what they already run</b><p>Don't ask agencies to invent a new budget. Make athletes and creators an add-on to the paid social, media plans and events they already sell.</p></div>
+    <div class="step"><div class="num">02</div><b>Plug into what they already run</b><p>Don't ask agencies to invent a new budget. Make athletes and creators an add on to the paid social, media plans and events they already sell.</p></div>
     <div class="step"><div class="num">03</div><b>Repeat across their clients</b><p>Win one campaign, prove the results, and the agency brings the next brand. That's how one partner opens many.</p></div>
   </div>
 </section>
 
 <footer>
   <h2>Let's build it</h2>
-  <p>I spent five years building the digital ads business at Genius Sports, selling sports data and media to brands and their agencies. I'd love to help a representation firm build this sales channel.</p>
+  <p>I spent five years building the digital ads business at Genius Sports, selling sports data and media to brands and their agencies. If this is interesting to you, let's connect!</p>
   <div class="contact">
     <a href="mailto:kweber4243@gmail.com?subject=Channel%20partnerships">Email Kevin</a>
     <span>Kevin Weber · (518) 469-5278</span>
   </div>
-  <p class="note">Agency descriptions are based on public information. Partnership ideas are illustrations, not existing deals.</p>
 </footer>
 
 </div>
-
 <script>
-const CHANNELS = [
-  {
-    id: "social",
-    label: "Paid social agencies",
-    intro: "<b>Paid social agencies</b><p>They run Meta, TikTok, YouTube and Snap ads for brands all day. They're always hunting for creative that stops the scroll. <strong>The play: athlete and creator sponsored posts become an add-on line item inside campaigns they already manage.</strong></p>",
-    items: [
-      { name: "Tinuiti", tag: "Performance", what: "Largest independent performance marketing agency in the US. Runs paid social, search and retail media for big consumer brands.", idea: "Offer an \"athlete add-on\" to Tinuiti's paid social plans: talent sponsored posts timed to each campaign flight, with Tinuiti reporting the results right next to the ads it already runs." },
-      { name: "Brainlabs", tag: "Performance", what: "Data-driven performance agency for paid search, paid social and programmatic.", idea: "Bring Brainlabs your audience data by athlete. They test athlete posts against their existing ads and scale the winners across their clients." },
-      { name: "Jellyfish", tag: "Performance", what: "Global digital agency for media, creative and data, owned by The Brandtech Group.", idea: "Become Jellyfish's go-to sports roster for global campaigns, offering athletes by market so one brief turns into posts in several countries." },
-      { name: "Power Digital", tag: "Growth", what: "Tech-enabled growth agency running paid social and other channels for consumer brands.", idea: "Package micro-athletes (college and pro) as a fixed-price test kit that Power Digital's clients can add to any paid social campaign." },
-      { name: "Wpromote", tag: "Performance", what: "Independent performance agency for paid media, creative and data.", idea: "Co-sell a sports season package: athlete posts around big moments (draft, playoffs, opening day) layered onto Wpromote's paid social calendar." },
-      { name: "NoGood", tag: "Growth", what: "Growth marketing agency known for TikTok, creator-led creative and fast testing.", idea: "Supply NoGood with athletes and creators for their rapid creative tests. Your talent becomes the fresh hooks they test every week." },
-      { name: "Common Thread Collective", tag: "E-commerce", what: "E-commerce growth agency for direct-to-consumer brands, heavy on Meta.", idea: "Match fitness, nutrition and apparel DTC brands with athletes whose audiences fit. CTC runs the ads; your talent supplies proof that converts." },
-      { name: "MuteSix", tag: "E-commerce", what: "Performance agency for DTC brands, focused on paid social and video creative (part of dentsu).", idea: "Put athletes into MuteSix's video creative flow, giving their DTC clients a sports angle without the cost of a full endorsement deal." },
-      { name: "Disruptive Advertising", tag: "Performance", what: "Paid media agency for paid social, search and conversion work for mid-size brands.", idea: "A starter program for mid-size brands that have never worked with athletes: one athlete, one month of posts, measured inside Disruptive's reporting." },
-      { name: "Hawke Media", tag: "Outsourced CMO", what: "Outsourced marketing team for startups and growth brands, including paid social.", idea: "Make your roster Hawke's default sports option. When a startup client wants credibility fast, Hawke adds an athlete partner to the plan." },
-      { name: "Socialfly", tag: "Social and influencer", what: "Social media and influencer marketing agency for consumer brands.", idea: "Combine Socialfly's influencer programs with your athletes so a brand gets creators and sports talent in one campaign." },
-      { name: "Movers+Shakers", tag: "TikTok creative", what: "Creative agency known for TikTok-first campaigns built around culture and music.", idea: "Pair athletes with Movers+Shakers' TikTok concepts: dances, challenges and trends led by athletes, then pushed with paid support." },
-      { name: "Billion Dollar Boy", tag: "Creator marketing", what: "Creator marketing agency that builds campaigns for global brands.", idea: "Add a sports tier to Billion Dollar Boy's creator campaigns. When a brief asks for sports or fitness, your roster is the first call." },
-      { name: "Smartly", tag: "Ad platform", what: "Ad tech platform and managed service for automating social ad creative at scale.", idea: "Feed athlete content into Smartly's dynamic creative so the same campaign shows the hometown athlete in each market." }
-    ]
-  },
-  {
-    id: "independent",
-    label: "Independent media agencies",
-    intro: "<b>Independent media agencies</b><p>They plan and buy media for brands across every channel. They're not tied to a holding company, so they move fast and pitch new ideas to win business. <strong>The play: athletes and creators become a media line in the plan, priced and measured like any other buy.</strong></p>",
-    items: [
-      { name: "PMG", tag: "Digital-first", what: "Independent digital agency with its own platform (Alli) for media buying and measurement.", idea: "Give PMG audience data by athlete and price it like media. When a brand asks why, the data shows who it reaches and what it's worth." },
-      { name: "Horizon Media", tag: "Full service", what: "Largest independent media agency in the US, buying across TV, digital and social.", idea: "Build a standing sports talent package Horizon can add to TV and digital plans around tentpole moments like the Super Bowl, March Madness and the NBA Finals." },
-      { name: "Canvas Worldwide", tag: "Full service", what: "Independent media agency (part-owned by Innocean) planning and buying across channels.", idea: "Offer athletes as an add-on to Canvas's sports TV buys. The brand on the broadcast also shows up in athlete feeds that week." },
-      { name: "Crossmedia", tag: "Full service", what: "Independent media agency focused on accountable media and transparent buying.", idea: "Pitch a fully measured athlete program with clear reporting, built for Crossmedia's focus on results and transparency." },
-      { name: "Mediasmith", tag: "Full service", what: "Independent media agency in San Francisco working with tech and consumer brands.", idea: "Bring tech and fintech clients a sports audience through athletes popular with young, digital-first fans." },
-      { name: "Haworth Marketing + Media", tag: "Full service", what: "Independent media agency planning and buying for national brands.", idea: "Layer athlete posts onto Haworth's national campaigns to reach regional fan bases that TV misses." },
-      { name: "Butler/Till", tag: "Employee-owned", what: "Employee-owned media agency with strong health and consumer practices.", idea: "Pair health and wellness clients with athletes for credible, compliant messaging about fitness, recovery and nutrition." },
-      { name: "Mediassociates", tag: "Full service", what: "Independent media agency for regional and national brands, including healthcare and finance.", idea: "Match regional clients with local athletes and teams' stars for hometown campaigns that feel native, not national." },
-      { name: "Good Apple", tag: "Full service", what: "Independent media agency in New York known for accountable planning and buying.", idea: "Offer a test-and-learn athlete line Good Apple can add to any plan, with results compared against their other channels." },
-      { name: "Rain the Growth Agency", tag: "Direct response", what: "Direct response media agency built around measurable growth for consumer brands.", idea: "Use athlete promo codes and links so every post is measured like direct response, the way Rain measures everything else." },
-      { name: "Noble People", tag: "Full service", what: "Independent media agency in New York for consumer and lifestyle brands.", idea: "Bring lifestyle clients athletes and creators who live in fashion, food and culture, not just the game." },
-      { name: "Media Matters Worldwide", tag: "Full service", what: "Independent media agency with a strong digital and performance focus.", idea: "Bundle athletes with Media Matters' digital buys as a sponsored content layer that lifts engagement on paid placements." },
-      { name: "Novus Media", tag: "Full service", what: "Independent media agency in Minneapolis planning and buying across channels.", idea: "Use Midwest athletes and college stars for Novus's regional clients, with NIL talent as an affordable entry point." },
-      { name: "Empower", tag: "Full service", what: "Independent media agency in Cincinnati for national consumer brands.", idea: "Make women's sports talent a regular part of Empower's plans. It's a growing audience that most brands still under-buy." },
-      { name: "Tombras", tag: "Creative + media", what: "Independent creative and media agency with deep sports and live-event work.", idea: "Combine Tombras's sports creative with your athletes so concepts launch with the talent and media already lined up." }
-    ]
-  },
-  {
-    id: "experiential",
-    label: "Experiential agencies",
-    intro: "<b>Experiential agencies</b><p>They build brand activations, in-venue moments and event sponsorships. The event lasts a day; the content can last all season. <strong>The play: athletes post before, during and after an activation, so the brand gets a digital presence around every event.</strong></p>",
-    items: [
-      { name: "GMR Marketing", tag: "Sports + music", what: "Sports, music and entertainment marketing agency running sponsorship activations (part of Omnicom).", idea: "Add athlete posts to GMR's sponsorship activations so a brand's in-venue moment also lives in fans' feeds." },
-      { name: "Momentum Worldwide", tag: "Brand experience", what: "Experiential agency creating brand experiences and sponsorship activations (part of IPG).", idea: "Give Momentum an athlete \"content crew\" for big activations: talent on site creating posts in real time, then recap posts after." },
-      { name: "Jack Morton", tag: "Brand experience", what: "Brand experience agency for live events, launches and sponsorships (part of IPG).", idea: "Bring athletes to Jack Morton's launch events as hosts and posters, turning one event into a week of social reach." },
-      { name: "MKTG", tag: "Sports + entertainment", what: "Sports and entertainment marketing agency for activations and partnerships (part of dentsu).", idea: "Pair MKTG's sponsorship activations with athletes from the same sport to extend the activation online." },
-      { name: "George P. Johnson", tag: "Event marketing", what: "Global experiential agency for conferences, product launches and brand events.", idea: "Bring athletes to tech and B2B conferences as keynote talent who also post, giving corporate events consumer-level reach." },
-      { name: "Superfly", tag: "Festivals + experiences", what: "Experience company behind major music festivals and brand experiences.", idea: "Put athletes at festival brand activations, crossing sports fans and music fans in the same posts." },
-      { name: "Opus Agency", tag: "Event marketing", what: "Experiential agency for corporate events and brand experiences.", idea: "Offer athletes as add-on talent for client summits and customer events, with posts promoting the event before and after." },
-      { name: "Sparks", tag: "Experiential", what: "Experiential marketing agency for brand activations and trade shows.", idea: "Turn trade show booths into content stages: an athlete appearance plus posts that drive foot traffic and online reach." },
-      { name: "Mirrorball", tag: "Experiential", what: "New York experiential agency for pop-ups, launches and cultural moments.", idea: "Pair Mirrorball's pop-ups with athletes who announce, attend and recap them, making the pop-up a destination." },
-      { name: "BMF", tag: "Experiential", what: "Experiential agency for brand activations and cultural events.", idea: "Use creators and athletes as co-hosts of BMF's activations, with a content plan built in from day one." },
-      { name: "XA The Experiential Agency", tag: "Experiential", what: "Independent experiential agency for events, sampling and brand activations.", idea: "Pair sampling tours with local athletes in each city, so every stop gets a local face and local posts." },
-      { name: "Legacy Marketing Partners", tag: "Experiential", what: "Independent experiential agency in Chicago for events and mobile tours.", idea: "Add athletes to mobile tours: each stop gets an appearance, and the tour gets a running social series." },
-      { name: "Inspira Marketing", tag: "Sports activation", what: "Independent agency for sports sponsorship strategy and activation.", idea: "Help Inspira's sponsor clients get more from their sponsorships with athlete posts tied to the team or league they sponsor." },
-      { name: "Revolution", tag: "Sports marketing", what: "Independent sports and entertainment marketing agency in Chicago.", idea: "Build a gameday program with Revolution: athletes post around a brand's in-stadium activation during and after the game." },
-      { name: "Factory 360", tag: "Experiential", what: "Independent experiential agency in New York for brand events and activations.", idea: "Offer athletes for Factory 360's NYC activations, timed to big local sports moments like the US Open and Knicks and Yankees playoffs." }
-    ]
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var sel = document.querySelector('.mobile-select');
+  var search = document.querySelector('.search');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var toggleAll = document.querySelector('.toggle-all');
+  var empty = document.querySelector('.empty');
+  var current = panels[0] && panels[0].getAttribute('data-id');
+  function active() { return panels.filter(function (p) { return p.getAttribute('data-id') === current; })[0]; }
+  function select(id) {
+    current = id;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-id') === id ? 'true' : 'false'); });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-id') !== id; });
+    sel.value = id; toggleAll.textContent = 'Open all'; toggleAll.hidden = !active().querySelector('details.card'); filter();
+    try { sessionStorage.setItem('cp-tab', id); } catch (e) {}
   }
-];
-
-const tabsEl = document.querySelector(".tabs");
-const selectEl = document.querySelector(".mobile-select");
-const searchEl = document.querySelector(".search");
-const listEl = document.getElementById("list");
-const introEl = document.getElementById("panel-intro");
-const toggleAll = document.querySelector(".toggle-all");
-let current = CHANNELS[0].id;
-
-function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
-
-CHANNELS.forEach(ch => {
-  const b = document.createElement("button");
-  b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = ch.id;
-  b.innerHTML = esc(ch.label) + '<span class="n">' + ch.items.length + "</span>";
-  b.addEventListener("click", () => select(ch.id));
-  tabsEl.appendChild(b);
-  const o = document.createElement("option");
-  o.value = ch.id; o.textContent = ch.label + " (" + ch.items.length + ")";
-  selectEl.appendChild(o);
-});
-selectEl.addEventListener("change", e => select(e.target.value));
-searchEl.addEventListener("input", render);
-toggleAll.addEventListener("click", () => {
-  const cards = listEl.querySelectorAll("details");
-  const open = toggleAll.textContent === "Open all";
-  cards.forEach(d => d.open = open);
-  toggleAll.textContent = open ? "Close all" : "Open all";
-});
-
-function select(id) {
-  current = id;
-  tabsEl.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.id === id));
-  selectEl.value = id;
-  toggleAll.textContent = "Open all";
-  try { history.replaceState(null, "", "#" + id); } catch (e) {}
-  render();
-}
-
-function render() {
-  const ch = CHANNELS.find(c => c.id === current);
-  introEl.innerHTML = ch.intro;
-  const q = searchEl.value.trim().toLowerCase();
-  const items = ch.items.filter(i => !q || (i.name + " " + i.what + " " + i.idea + " " + i.tag).toLowerCase().includes(q));
-  listEl.innerHTML = items.length ? items.map(i =>
-    '<details class="card"><summary>' +
-      '<span class="name">' + esc(i.name) + '</span>' +
-      '<span class="tag">' + esc(i.tag) + '</span>' +
-      '<span class="what">' + esc(i.what) + '</span>' +
-      '<span class="chev"></span>' +
-    '</summary><div class="body">' +
-      '<div class="row"><h4>Partnership idea</h4><p>' + esc(i.idea) + '</p></div>' +
-    '</div></details>'
-  ).join("") : '<p class="empty">No agencies match that search.</p>';
-}
-
-const start = location.hash.replace("#", "");
-select(CHANNELS.some(c => c.id === start) ? start : CHANNELS[0].id);
+  function filter() {
+    var q = search.value.trim().toLowerCase(), shown = 0, p = active();
+    if (!p) return;
+    p.querySelectorAll('.card').forEach(function (c) { var hit = !q || c.textContent.toLowerCase().indexOf(q) > -1; c.hidden = !hit; if (hit) shown++; });
+    var tg = p.querySelector('.agencies'); if (tg && q) tg.open = true;
+    empty.hidden = shown > 0;
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.getAttribute('data-id')); }); });
+  sel.addEventListener('change', function () { select(sel.value); });
+  search.addEventListener('input', filter);
+  toggleAll.addEventListener('click', function () {
+    var open = toggleAll.textContent === 'Open all';
+    active().querySelectorAll('.card').forEach(function (d) { d.open = open; });
+    toggleAll.textContent = open ? 'Close all' : 'Open all';
+  });
+  var start = location.hash.replace('#', '');
+  if (!panels.some(function (p) { return p.getAttribute('data-id') === start; })) { try { start = sessionStorage.getItem('cp-tab') || ''; } catch (e) {} }
+  select(panels.some(function (p) { return p.getAttribute('data-id') === start; }) ? start : current);
+})();
 </script>
 </body>
 </html>
