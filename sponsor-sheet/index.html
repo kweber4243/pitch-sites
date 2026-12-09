@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sponsor Sheet</title>
+<meta name="description" content="One brand partnership idea for athlete and creator media, every weekday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --surface: #fffdf8;
+  --ink: #15140f;
+  --muted: #615d52;
+  --line: #d9d3c4;
+  --accent: #1f7a4d;      /* signed deal green */
+  --accent-ink: #ffffff;
+  --stamp: #c2410c;       /* stamp orange, small uses only */
+  --tint: #e3efe7;
+  --display: "Archivo Narrow", "Arial Narrow", system-ui, sans-serif;
+  --body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11120f; --surface: #1a1b17; --ink: #efece4; --muted: #a39f93; --line: #2f302a;
+    --accent: #4fbf85; --accent-ink: #0c0d0b; --stamp: #fb8a4c; --tint: #1b2a21; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11120f; --surface: #1a1b17; --ink: #efece4; --muted: #a39f93; --line: #2f302a;
+  --accent: #4fbf85; --accent-ink: #0c0d0b; --stamp: #fb8a4c; --tint: #1b2a21; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 4rem;
+}
+.wrap { max-width: 880px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.8rem, 9vw, 5.2rem); font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+p { margin: 0; max-width: 64ch; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* Masthead */
+.mast { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-block: 1.1rem; border-bottom: 3px double var(--ink); }
+.hero { padding-block: 2.5rem 2rem; display: grid; gap: 1rem; }
+.hero h1 span { color: var(--accent); }
+.lede { font-size: 1.15rem; }
+.rules { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .3rem 0 0; }
+.rules li { font-size: .85rem; border: 1px solid var(--line); background: var(--surface); padding: .2rem .65rem; border-radius: 999px; color: var(--muted); }
+
+/* Today's idea */
+.today { background: var(--surface); border: 1px solid var(--line); border-top: 8px solid var(--accent); padding: clamp(1.25rem, 4vw, 2.25rem); display: grid; gap: 1.25rem; position: relative; }
+.stampmark { position: absolute; top: 1rem; right: 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--stamp); border: 2px solid var(--stamp); padding: .15rem .5rem; transform: rotate(3deg); }
+.meta { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.meta div { display: grid; }
+.meta b { font-weight: 600; font-size: .95rem; }
+.hook { background: var(--tint); padding: .9rem 1rem; border-left: 4px solid var(--accent); }
+.hook p { font-size: .98rem; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 680px) { .cols { grid-template-columns: 1fr; } .stampmark { position: static; justify-self: start; } }
+.pkg { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .55rem; counter-reset: p; }
+.pkg li { counter-increment: p; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: .4rem; }
+.pkg li::before { content: counter(p, decimal-leading-zero); font-family: var(--mono); font-size: .8rem; color: var(--accent); padding-top: .2rem; }
+.why { margin-top: .5rem; display: grid; gap: .5rem; }
+
+/* Math */
+.math { border: 1px dashed var(--line); padding: 1rem; display: grid; gap: .5rem; align-content: start; }
+.math table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.math td { padding: .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.math td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: .75rem; }
+.math tr.total td { border-bottom: none; font-weight: 800; font-size: 1.05rem; padding-top: .55rem; }
+.math small { color: var(--muted); font-size: .8rem; }
+
+/* Archive */
+section { padding-block: 3rem 0; display: grid; gap: 1rem; }
+.archive { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.archive li { border-bottom: 1px solid var(--line); }
+.archive button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; width: 100%; padding: .85rem .25rem; }
+.archive button:hover .t, .archive button[aria-current="true"] .t { color: var(--accent); }
+.archive .t { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.15; }
+.archive .tag { font-size: .8rem; color: var(--muted); text-align: right; }
+@media (max-width: 560px) { .archive button { grid-template-columns: 1fr; gap: .15rem; } .archive .tag { text-align: left; } }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem; }
+@media (max-width: 680px) { .about { grid-template-columns: 1fr; } }
+.about ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+.contact { background: var(--ink); color: var(--bg); padding: 1.25rem; display: grid; gap: .5rem; align-content: start; }
+.contact a { color: var(--bg); font-weight: 600; }
+.contact .mono { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <strong class="mono" style="color:var(--ink)">The Sponsor Sheet</strong>
+    <span class="mono" id="issue">Daily, weekdays</span>
+  </header>
+
+  <div class="hero">
+    <h1>One brand deal idea for <span>athlete media</span>. Every weekday.</h1>
+    <p class="lede">Athlete and creator shows are some of the best ad inventory in sports. This is a daily sheet of partnership ideas: who the brand is, what the package looks like, and what it could be worth.</p>
+    <ul class="rules" aria-label="House rules">
+      <li>Ideas only, no deal implied</li>
+      <li>All numbers are hypothetical</li>
+      <li>No show clips or logos used</li>
+    </ul>
+  </div>
+
+  <main id="today" class="today" aria-live="polite"></main>
+
+  <section aria-labelledby="arch">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap">
+      <h2 id="arch">Past sheets</h2>
+      <span class="mono" id="count"></span>
+    </div>
+    <ul class="archive" id="archive"></ul>
+  </section>
+
+  <section aria-labelledby="who">
+    <h2 id="who">Who writes this</h2>
+    <div class="about">
+      <div style="display:grid;gap:.75rem">
+        <p>I'm Kevin Weber. I spent five years building the digital ads business at Genius Sports, selling sports media to brands and agencies.</p>
+        <p>I think independent athlete and creator media is where sports ad money is moving next. Daily shows, clips and live events can be sold like a TV network, and most brands are still learning how to buy them. This sheet is my way of showing how I'd sell it.</p>
+        <ul>
+          <li>Host read ads and title sponsors</li>
+          <li>Clip bundles across social</li>
+          <li>Live tapings and fan events</li>
+        </ul>
+      </div>
+      <div class="contact">
+        <span class="mono">Want to talk shop?</span>
+        <a href="mailto:kweber4243@gmail.com">kweber4243@gmail.com</a>
+        <span>(518) 469-5278</span>
+        <a href="../">More of my work</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Show and brand names are used only to describe public news. Ideas are my own and are not affiliated with or endorsed by anyone mentioned. Numbers are hypothetical examples, not real rates or results.
+  </footer>
+</div>
+
+<script>
+/* Add a new idea at the TOP of this list each weekday. */
+const IDEAS = [
+  {
+    date: "2026-12-09",
+    title: "A Christmas Day watch party, presented by a delivery brand",
+    show: "Athlete talk show with a host on the national broadcast",
+    brand: "Shipping or last minute gift delivery",
+    hook: "Ryan Clark, host of The Pivot, joins Netflix's Christmas Day NFL desk this year. When a show's host is on the biggest holiday broadcast, the show's own audience is paying attention that week.",
+    hookLink: "",
+    pkg: [
+      "A live watch party stream on the show's own channels during the game. Hosts react, no game footage.",
+      "A \"Gift of the Game\" segment where the hosts surprise fans with gifts, delivered by the sponsor.",
+      "Host read ads across every episode that week.",
+      "A clip bundle: 20 short clips that week, each with a branded end card."
+    ],
+    why: [
+      "December is the biggest month of the year for gift and delivery ad budgets.",
+      "A host on the real broadcast makes the show feel like part of the event.",
+      "It's a one week flat fee, so it's easy for a brand to say yes."
+    ],
+    math: [["Host reads, 3 episodes", 45000], ["Clip bundle, 20 clips", 60000], ["Live watch party, presented by", 45000]]
+  },
+  {
+    date: "2026-12-08",
+    title: "Life after the game, presented by a financial planning brand",
+    show: "Shows hosted by former players",
+    brand: "Financial planning, retirement or career education",
+    hook: "Some of the biggest athlete shows are built on one story: what you do after the game ends. That is the same story every financial planning brand tells.",
+    hookLink: "",
+    pkg: [
+      "A 13 week title sponsor for a recurring \"Second Act\" segment where each guest shares how they planned their next career.",
+      "Host read ads that tell a real money lesson, not a script.",
+      "Clips of the best money moments, cut for LinkedIn as well as Instagram and TikTok.",
+      "One live taping with a fan Q&A on planning for what's next."
+    ],
+    why: [
+      "Finance brands buy trust, and former players are trusted on this exact topic.",
+      "The segment gives the brand a home in the show, not just a spot in the ad break.",
+      "LinkedIn clips reach the brand's real customer, which most sports deals ignore."
+    ],
+    math: [["Title sponsor, 13 weeks at $20K", 260000], ["Clip bundle, 50 clips", 75000], ["Live taping", 40000]]
+  },
+  {
+    date: "2026-12-07",
+    title: "The daily show title sponsor",
+    show: "Any daily athlete or creator show",
+    brand: "Quick service restaurant",
+    hook: "Daily shows are the closest thing creators have to a TV network schedule. A brand can own the whole week, every week, the way they used to own a sports talk timeslot.",
+    hookLink: "",
+    pkg: [
+      "Title sponsor across 5 episodes a week for one quarter.",
+      "One host read ad per episode, tied to a daily menu deal.",
+      "A branded end card on every clip from the show.",
+      "One live taping per quarter at a location near fans."
+    ],
+    why: [
+      "Restaurants buy daily habits, and a daily show is a daily habit.",
+      "Clips do the reach, the full show does the selling.",
+      "One quarter is a clean test with a clear renewal date."
+    ],
+    math: [["65 episodes, 150K views each, $30 per thousand", 292500], ["300 clips, 50K views each, $10 per thousand", 150000], ["Live taping", 50000]]
+  },
+  {
+    date: "2026-12-04",
+    title: "Streamer meets sneaker drop, with a retail partner",
+    show: "Livestreamers signed to a shoe brand",
+    brand: "Sneaker retailer",
+    hook: "Ray became the first content creator with his own adidas Harden Vol. 10 release. Streamers can sell product live in a way an ad can't.",
+    hookLink: "https://www.hotnewhiphop.com/1002731-ray-asianboy-x-adidas-harden-volum-10-ruei-sneaker-news",
+    pkg: [
+      "A launch day stream from inside a partner store.",
+      "A code shown only on stream for early access.",
+      "A clip series of the drop day: the line, the unboxing, the reactions.",
+      "A recap episode with sales shared live."
+    ],
+    why: [
+      "The retailer gets foot traffic and a measurable code.",
+      "The streamer turns a product deal into a live event.",
+      "It's a template the firm can reuse for every client with a product."
+    ],
+    math: [["Retailer presenting fee", 75000], ["Clip series, 15 clips", 30000], ["Share of code sales, 5,000 pairs at $5", 25000]]
+  },
+  {
+    date: "2026-12-03",
+    title: "Super Bowl week live tapings, presented by a travel brand",
+    show: "Athlete shows that travel to big events",
+    brand: "Hotel, airline or rideshare",
+    hook: "Every big athlete show shows up at Super Bowl week. Most tape from borrowed space. One branded home base for the whole week is a cleaner sell.",
+    hookLink: "",
+    pkg: [
+      "A branded set for a full week of live tapings.",
+      "Free fan tickets to watch the tapings, booked through the sponsor's app.",
+      "Host read ads about getting to and around the game.",
+      "Daily clips from the set, all with the sponsor in frame."
+    ],
+    why: [
+      "Travel brands want to be part of the trip, not just the broadcast.",
+      "Fans in the room make the clips better.",
+      "Several shows can share one set, so the brand gets more for one build."
+    ],
+    math: [["Set and presenting fee", 120000], ["Host reads, 5 episodes", 60000], ["Daily clips, 35 clips", 52500]]
+  }
+];
+
+const fmt = n => "$" + n.toLocaleString("en-US");
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+const shortDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+
+function render(i) {
+  const idea = IDEAS[i];
+  const box = document.getElementById("today");
+  box.replaceChildren();
+  const total = idea.math.reduce((s, r) => s + r[1], 0);
+
+  box.append(
+    el("span", { class: "stampmark" }, i === 0 ? "Today's sheet" : "No. " + (IDEAS.length - i)),
+    el("div", {}, el("p", { class: "mono" }, fmtDate(idea.date)), el("h2", { style: "margin-top:.4rem" }, idea.title)),
+    el("div", { class: "meta" },
+      el("div", {}, el("span", { class: "mono" }, "Show type"), el("b", {}, idea.show)),
+      el("div", {}, el("span", { class: "mono" }, "Brand fit"), el("b", {}, idea.brand))
+    )
+  );
+
+  const hook = el("div", { class: "hook" }, el("p", { class: "mono", style: "margin-bottom:.3rem" }, "Why now"), el("p", {}, idea.hook));
+  if (idea.hookLink && idea.hookLink.startsWith("https://")) {
+    hook.append(el("p", { style: "margin-top:.4rem;font-size:.85rem" }, el("a", { href: idea.hookLink, target: "_blank", rel: "noopener" }, "Read the news")));
+  }
+  box.append(hook);
+
+  const pkg = el("ol", { class: "pkg" }, ...idea.pkg.map(t => el("li", {}, t)));
+  const why = el("ul", { class: "why", style: "padding-left:1.1rem" }, ...idea.why.map(t => el("li", {}, t)));
+  const left = el("div", {}, el("h3", {}, "The package"), pkg, el("h3", { style: "margin-top:1.5rem" }, "Why it works"), why);
+
+  const rows = idea.math.map(r => el("tr", {}, el("td", {}, r[0]), el("td", {}, fmt(r[1]))));
+  const table = el("table", {}, el("tbody", {}, ...rows, el("tr", { class: "total" }, el("td", {}, "Package value"), el("td", {}, fmt(total)))));
+  const math = el("div", { class: "math" }, el("h3", {}, "Hypothetical numbers"), table, el("small", {}, "Example figures to show the shape of the deal. Not real rates."));
+
+  box.append(el("div", { class: "cols" }, left, math));
+
+  document.querySelectorAll("#archive button").forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
+}
+
+const list = document.getElementById("archive");
+IDEAS.forEach((idea, i) => {
+  const b = el("button", { type: "button" },
+    el("span", { class: "mono" }, shortDate(idea.date)),
+    el("span", { class: "t" }, idea.title),
+    el("span", { class: "tag" }, idea.brand)
+  );
+  b.addEventListener("click", () => { render(i); document.getElementById("today").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  list.append(el("li", {}, b));
+});
+document.getElementById("count").textContent = IDEAS.length + " sheets so far";
+document.getElementById("issue").textContent = "No. " + IDEAS.length + " · " + fmtDate(IDEAS[0].date);
+render(0);
+</script>
+</body>
+</html>
