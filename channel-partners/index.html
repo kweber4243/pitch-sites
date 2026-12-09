@@ -160,6 +160,48 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 @media (max-width: 600px) { .card.arow { grid-template-columns: 1fr; } .card.arow .what { grid-column: 1; grid-row: auto; } }
 
 @media (max-width: 860px) { .breakdown { grid-template-columns: 1fr; } }
+
+/* data first */
+.dgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dcol { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 14px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
+.dcol .when { margin: 0; font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.dcol h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.5rem; line-height: 1.05; }
+.dcol > p { margin: 0; color: var(--muted); font-size: .95rem; }
+.metrics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.metrics li { display: grid; grid-template-columns: 130px 1fr; gap: 10px; font-size: .93rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: 8px; }
+.metrics li b { font-weight: 800; }
+.sheet { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.sheet h4 { margin: 0 0 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.sheet table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.sheet td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.sheet td:last-child { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 12px; }
+.sheet tr:first-child td { border-top: none; }
+.verdict { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
+.verdict p { margin: 0; }
+.talk { margin: 14px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+@media (max-width: 760px) { .dgrid { grid-template-columns: 1fr; } .metrics li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* budget owners */
+.owners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.owner { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.owner h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.role { display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 10px; }
+.role .lbl { justify-self: start; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--tag); color: var(--accent); padding: 2px 8px; border-radius: 999px; }
+.role .lbl.key { background: var(--accent); color: var(--accent-ink); }
+.role b { font-size: .98rem; }
+.role span { color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.needs { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.needs b { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+@media (max-width: 860px) { .owners { grid-template-columns: 1fr; } }
+
+/* cold email */
+.email { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
+.subjects { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.mail { white-space: pre-wrap; font: inherit; font-size: .98rem; line-height: 1.65; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 0; overflow-wrap: anywhere; }
+.copy { justify-self: start; font: inherit; font-weight: 800; color: var(--accent-ink); background: var(--accent); border: 0; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+.copy:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; }
+.tips { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; color: var(--muted); font-size: .93rem; }
+@media (max-width: 760px) { .email { padding: 18px; } }
 </style>
 </head>
 <body>
@@ -168,16 +210,109 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 <header class="hero">
   <p class="kicker">For athlete and creator representation firms</p>
   <h1>One partner<br><span>opens many.</span></h1>
-  <p class="lede"><strong>My idea is a channel sales team to complement direct brand sales. Each agency you sign up brings dozens of brands with budgets already set.</strong> Here's who to go after, what they do, and what a partnership with each one could look like.</p>
+  <p class="lede"><strong>My idea is a channel sales team to complement direct brand sales. Each agency you sign up brings dozens of brands with budgets already set.</strong> To win agency media budgets, sell athletes the way agencies buy media: <strong>data on the front end, results on the back end.</strong> Here's the data to lead with, who owns the budget, and what a partnership with each agency type could look like.</p>
 
   <div class="flow" aria-label="How a channel partnership multiplies reach">
-    <div class="node"><b>Your roster</b><small>Athletes and creators, plus the audience data behind them.</small></div>
+    <div class="node"><b>Your roster</b><small>Athletes and creators, plus the audience data, CPMs and results behind them.</small></div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="node hl"><b>One agency partner</b><small>Independent media agencies, paid social agencies, multicultural agencies, experiential agencies.</small></div>
     <div class="arrow" aria-hidden="true">→</div>
     <div class="node"><b>Their whole client list</b><small>Many brands with appetite for athlete/creator storytelling that they currently do not get at scale.</small></div>
   </div>
 </header>
+
+<section id="data">
+  <h2>Lead with the data</h2>
+  <p class="sub">Agency media budgets get spent on numbers. Today the brand usually does the audience research before a deal and the measurement after it. If your firm brings both, every conversation gets easier: the planner can defend the buy going in, and you have proof to get the renewal coming out.</p>
+
+  <div class="dgrid">
+    <div class="dcol">
+      <p class="when">Front end · before the buy</p>
+      <h3>Prove the fit and the price</h3>
+      <p>What the planner needs to put your athletes in the plan next to every other line.</p>
+      <ul class="metrics">
+        <li><b>Audience fit</b><span>Age, gender, location and interests of each athlete's followers, matched against the client's target audience.</span></li>
+        <li><b>Impressions</b><span>Estimated impressions and reach per post and per package, based on each athlete's recent averages.</span></li>
+        <li><b>CPM</b><span>Price divided by impressions, times 1,000. This is the number that lets a planner compare your athletes to paid social, video or TV.</span></li>
+        <li><b>Engagement</b><span>Average views, engagement rate and video completion, so they know people actually watch.</span></li>
+        <li><b>Track record</b><span>Results from past brand deals in the same category.</span></li>
+      </ul>
+      <div class="sheet">
+        <h4>Sample planning sheet · 4 athletes, 8 posts</h4>
+        <table>
+          <tr><td>Audience in client's target (men 18 to 34)</td><td>68%</td></tr>
+          <tr><td>Estimated impressions</td><td>10,000,000</td></tr>
+          <tr><td>Price</td><td>$200,000</td></tr>
+          <tr><td>CPM, organic posts</td><td>$20</td></tr>
+          <tr><td>CPM with ad rights ($300K, 25M impressions)</td><td>$12</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="dcol">
+      <p class="when">Back end · after the campaign</p>
+      <h3>Prove it worked</h3>
+      <p>What the agency needs to report to the client and book the next campaign.</p>
+      <ul class="metrics">
+        <li><b>Delivery</b><span>Actual impressions and reach against the estimate, and the final CPM.</span></li>
+        <li><b>Clicks</b><span>Link clicks and click through rate from every post and ad.</span></li>
+        <li><b>Conversions</b><span>Sales, sign ups or app installs, tracked with promo codes, links and the agency's own pixel.</span></li>
+        <li><b>CPA</b><span>Price divided by conversions. The number performance teams care about most.</span></li>
+        <li><b>Head to head</b><span>Athlete posts next to the brand's regular ads in the same campaign.</span></li>
+      </ul>
+      <div class="sheet">
+        <h4>Sample recap · same campaign</h4>
+        <table>
+          <tr><td>Impressions delivered</td><td>11,200,000</td></tr>
+          <tr><td>Final CPM</td><td>$17.86</td></tr>
+          <tr><td>Clicks (1.0% click through)</td><td>112,000</td></tr>
+          <tr><td>Conversions</td><td>4,000</td></tr>
+          <tr><td>CPA, athlete posts</td><td>$50</td></tr>
+          <tr><td>CPA, brand's regular ads</td><td>$65</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <p><b>The recap sells the next deal.</b> Athletes beat the brand's regular ads by $15 per sale, so the agency moves more budget to them next quarter and pitches the same package to its other clients. Hypothetical numbers.</p>
+  </div>
+
+  <ol class="talk">
+    <li><b>Open with the CPM, not the follower count.</b> Planners compare lines on price per thousand. Give them that number first.</li>
+    <li><b>Agree on the goal before the buy.</b> Pick the CPA or click target together, so the recap answers the question they actually care about.</li>
+    <li><b>Send the recap within two weeks of the campaign ending,</b> with a renewal offer built in.</li>
+  </ol>
+</section>
+
+<section id="targets">
+  <h2>Who owns the budget</h2>
+  <p class="sub">Go to the people who control the money, and bring each one the data they need to say yes. Start with the budget owner. The day to day contact makes it happen, and the third person often gets you in the door.</p>
+  <div class="owners">
+    <div class="owner">
+      <h3>Paid social agencies</h3>
+      <div class="role"><span class="lbl key">Budget owner</span><b>VP or Head of Paid Social</b><span>Sets budget splits across clients and channels. Can move money from regular ads to athlete posts.</span></div>
+      <div class="role"><span class="lbl">Day to day</span><b>Paid Social Director or Media Director</b><span>Runs the client's campaigns and will test your athletes against their ads.</span></div>
+      <div class="role"><span class="lbl">Gets you in</span><b>Director of Creator or Influencer Partnerships</b><span>Already buys talent and knows which clients want more of it.</span></div>
+      <div class="needs"><b>What they need to see</b>CPA and click through versus their regular ads. Ad rights so they can run posts as ads.</div>
+    </div>
+    <div class="owner">
+      <h3>Independent media agencies</h3>
+      <div class="role"><span class="lbl key">Budget owner</span><b>Chief Investment Officer or Head of Investment</b><span>Approves new media partners and negotiates rates across all clients.</span></div>
+      <div class="role"><span class="lbl">Day to day</span><b>Group Media Director or Media Director</b><span>Owns a brand's annual plan and decides which lines make it in.</span></div>
+      <div class="role"><span class="lbl">Gets you in</span><b>Associate Media Director or Media Supervisor</b><span>Builds the plan and gathers partner data. Easier to reach, and they bring good partners to their boss.</span></div>
+      <div class="needs"><b>What they need to see</b>Audience fit, impressions and a CPM they can compare to every other line. A season rate card.</div>
+    </div>
+    <div class="owner">
+      <h3>Experiential agencies</h3>
+      <div class="role"><span class="lbl key">Budget owner</span><b>Group Account Director on the sponsor client</b><span>Owns the client relationship and the activation budget.</span></div>
+      <div class="role"><span class="lbl">Day to day</span><b>Head of Talent or Talent Relations</b><span>Books athletes for events today and can add posts to every booking.</span></div>
+      <div class="role"><span class="lbl">Gets you in</span><b>Head of Sponsorship Strategy</b><span>Designs how brands use their sponsorships. Can make athlete content standard in every plan.</span></div>
+      <div class="needs"><b>What they need to see</b>Reach beyond the people in the room, and numbers for the agency's recap report.</div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:14px">Titles vary by agency. Find the right person on LinkedIn by searching the agency name plus "investment", "paid social" or "media director".</p>
+</section>
 
 <section id="partners">
   <h2>Who to go after</h2>
@@ -482,6 +617,44 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
   </div>
 </section>
 
+<section id="email">
+  <h2>The cold email</h2>
+  <p class="sub">A short email for the budget owners above. It leads with the data, makes one clear offer, and asks for 20 minutes. Swap in the bracketed parts for each agency.</p>
+  <div class="email">
+    <div>
+      <p class="idea-kicker" style="margin-bottom:6px">Subject line options</p>
+      <ol class="subjects">
+        <li>Athletes, priced like media</li>
+        <li>A CPM for athletes (and a CPA after)</li>
+        <li>Athlete posts that beat your client's ads</li>
+      </ol>
+    </div>
+    <pre class="mail" id="mailText">Hi [First name],
+
+Most athlete deals still get bought like sponsorships: a flat fee and a follower count. That makes them hard to put in a media plan and harder to defend to a client.
+
+We're packaging our athletes and creators the way you buy media.
+
+Before the buy: audience fit against your client's target, estimated impressions and a CPM you can compare to any other line in the plan.
+
+After the campaign: clicks, conversions and CPA in a one page recap, side by side with your client's regular ads.
+
+For a client like [brand or category], that could be a group of 4 athletes who reach [audience], with ad rights so you can run the posts as paid ads.
+
+Worth 20 minutes to walk through a sample plan and recap? Happy to send it ahead of time.
+
+[Your name]
+[Title], [Firm]
+[Phone]</pre>
+    <button class="copy" type="button" id="copyMail">Copy email</button>
+    <ul class="tips">
+      <li>Send it to the budget owner first. If no reply in a week, send a short follow up with the sample recap attached.</li>
+      <li>Then reach the day to day contact with the same email, mentioning you reached out to their boss.</li>
+      <li>Time it for fall planning season for media agencies, and before big sports moments for social and experiential agencies.</li>
+    </ul>
+  </div>
+</section>
+
 <section>
   <h2>How it works</h2>
   <p class="sub">The same playbook runs across every channel.</p>
@@ -537,6 +710,21 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
   var start = location.hash.replace('#', '');
   if (!panels.some(function (p) { return p.getAttribute('data-id') === start; })) { try { start = sessionStorage.getItem('cp-tab') || ''; } catch (e) {} }
   select(panels.some(function (p) { return p.getAttribute('data-id') === start; }) ? start : current);
+})();
+(function () {
+  var btn = document.getElementById('copyMail'), txt = document.getElementById('mailText');
+  if (!btn || !txt) return;
+  btn.addEventListener('click', function () {
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(txt);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select and copy'; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt.textContent).then(done, fallback);
+    } else { fallback(); }
+  });
 })();
 </script>
 </body>
