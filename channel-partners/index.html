@@ -194,6 +194,35 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 .needs b { display: block; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 @media (max-width: 860px) { .owners { grid-template-columns: 1fr; } }
 
+/* digital assets */
+.assets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.asset { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; }
+.asset .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.asset h3 { margin: 0; font-size: 1.05rem; font-weight: 800; }
+.asset .plat { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--tag); color: var(--accent); padding: 2px 8px; border-radius: 999px; }
+.asset p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.cpms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cpm { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; display: grid; gap: 0; }
+.cpm small { font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cpm b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.leadto { font-size: .85rem; font-weight: 700; color: var(--accent); }
+.asset.star { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.lead { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 20px 22px; display: grid; gap: 10px; align-content: start; }
+.lead h3 { margin: 0; font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.45rem; line-height: 1.05; }
+.lead ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; }
+.lead li { font-size: .93rem; line-height: 1.5; }
+.kit { margin-top: 18px; }
+.kit table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.kit th, .kit td { padding: 8px 6px; border-top: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.kit th:first-child, .kit td:first-child { text-align: left; padding-left: 0; }
+.kit th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-top: none; }
+.kit tr.tot td { font-weight: 800; border-top: 2px solid var(--ink); }
+.kit .scroll { overflow-x: auto; }
+.srcs { font-size: .82rem; color: var(--muted); margin: 14px 0 0; }
+.srcs a { color: var(--accent); }
+@media (max-width: 760px) { .assets, .leads { grid-template-columns: 1fr; } .kit th, .kit td { padding: 8px 4px; font-size: .85rem; } }
+
 /* cold email */
 .email { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
 .subjects { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
@@ -283,6 +312,127 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
     <li><b>Agree on the goal before the buy.</b> Pick the CPA or click target together, so the recap answers the question they actually care about.</li>
     <li><b>Send the recap within two weeks of the campaign ending,</b> with a renewal offer built in.</li>
   </ol>
+</section>
+
+<section id="assets">
+  <h2>The athlete's digital assets</h2>
+  <p class="sub">Sell each athlete like a media property with inventory. Start with their social accounts and YouTube channel. For every asset, show the average views, who watches, and a CPM. Two CPMs matter: what a sponsored post usually costs per 1,000 views, and what the agency pays for regular ads on the same platform. That second number is what you're competing with.</p>
+
+  <div class="assets">
+    <div class="asset star">
+      <div class="top"><h3>YouTube video integration</h3><span class="plat">YouTube</span></div>
+      <p>A 60 to 90 second brand segment inside the athlete's own video or podcast, or a full sponsored video. Views keep coming for months through search and recommendations.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>$18 to $45</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$5 to $15</b></div>
+      </div>
+      <p>Highest priced asset because people watch longer and trust the host. Big creator studies measure even higher, around $74 on average.</p>
+      <span class="leadto">Lead with it: independent media agencies</span>
+    </div>
+    <div class="asset">
+      <div class="top"><h3>YouTube Shorts</h3><span class="plat">YouTube</span></div>
+      <p>Short vertical clips. Best sold as an add on to the long form video so one deal covers both.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>Bundle</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$3 to $10</b></div>
+      </div>
+      <p>Cheap reach. Price it into the YouTube package rather than on its own.</p>
+      <span class="leadto">Add on for both</span>
+    </div>
+    <div class="asset star">
+      <div class="top"><h3>Instagram Reels</h3><span class="plat">Instagram</span></div>
+      <p>Short video on the athlete's page. The workhorse of most athlete deals, and the easiest to run as an ad.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>$9 to $18</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$6 to $12</b></div>
+      </div>
+      <p>Close to the price of regular ads, with an athlete fans actually stop for.</p>
+      <span class="leadto">Lead with it: paid social agencies</span>
+    </div>
+    <div class="asset">
+      <div class="top"><h3>Instagram feed post or carousel</h3><span class="plat">Instagram</span></div>
+      <p>A photo or carousel that stays on the athlete's profile. Good for product shots and launches.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>$5 to $15</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$8 to $14</b></div>
+      </div>
+      <p>Lower reach than Reels today, but it lives on the profile for good.</p>
+      <span class="leadto">Add on for both</span>
+    </div>
+    <div class="asset">
+      <div class="top"><h3>Instagram Stories</h3><span class="plat">Instagram</span></div>
+      <p>24 hour posts with a link sticker. Built for clicks and promo codes, not reach.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>Bundle</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$6 to $15</b></div>
+      </div>
+      <p>Sell it for clicks and conversions. This is where a low CPA comes from.</p>
+      <span class="leadto">Lead with it: paid social agencies</span>
+    </div>
+    <div class="asset star">
+      <div class="top"><h3>TikTok video</h3><span class="plat">TikTok</span></div>
+      <p>Short video on the athlete's TikTok. Biggest reach for the money, especially with younger fans.</p>
+      <div class="cpms">
+        <div class="cpm"><small>Sponsored CPM</small><b>$3 to $15</b></div>
+        <div class="cpm"><small>Regular ads</small><b>$10 to $20</b></div>
+      </div>
+      <p>Often cheaper per view than the platform's own ads. Creator studies measure about $7 on average.</p>
+      <span class="leadto">Lead with it: paid social agencies</span>
+    </div>
+    <div class="asset star" style="grid-column: 1 / -1">
+      <div class="top"><h3>Ad rights: run the athlete's post as an ad</h3><span class="plat">Instagram and TikTok</span></div>
+      <p>Instagram Partnership Ads and TikTok Spark Ads let the agency put money behind the athlete's post so it reaches people who don't follow them, with the agency's own targeting. Usually priced as a fee on top of the post for a set window, like the 50% for 60 days example further down this page.</p>
+      <div class="cpms">
+        <div class="cpm"><small>CPM</small><b>Ad auction, about $6 to $20</b></div>
+        <div class="cpm"><small>Why it matters</small><b>Lowers the blended CPM</b></div>
+      </div>
+      <p>This is how athletes fit inside a paid social budget: the post becomes creative the agency already knows how to buy and measure.</p>
+      <span class="leadto">Lead with it: paid social agencies</span>
+    </div>
+  </div>
+
+  <div class="leads">
+    <div class="lead">
+      <p class="idea-kicker">What to lead with</p>
+      <h3>Independent media agency</h3>
+      <ol>
+        <li><b>YouTube integrations as a season package.</b> Guaranteed views across a set number of videos, priced on CPM so it sits next to the online video line in the plan.</li>
+        <li><b>Audience match.</b> Show how much of each athlete's audience is in the client's target. Planners buy audiences, not names.</li>
+        <li><b>A make good promise.</b> If guaranteed views come in short, add posts until they're met. That's how media gets bought.</li>
+        <li><b>Reels and TikTok as the reach add on</b> at a lower CPM to bring the blended price down.</li>
+      </ol>
+    </div>
+    <div class="lead">
+      <p class="idea-kicker">What to lead with</p>
+      <h3>Paid social agency</h3>
+      <ol>
+        <li><b>Reels and TikTok with ad rights included.</b> New creative they can drop into campaigns they already run.</li>
+        <li><b>Results against their own ads.</b> Show click through and CPA next to the brand's regular ads. That's the test they care about.</li>
+        <li><b>Stories with a link or code</b> for campaigns judged on clicks and sales.</li>
+        <li><b>YouTube Shorts as an add on</b> when the client is buying on YouTube.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="sheet kit">
+    <h4>Sample athlete media kit · one hypothetical athlete</h4>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Asset</th><th>Avg views</th><th>Price</th><th>CPM</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube integration</td><td>300,000</td><td>$15,000</td><td>$50</td></tr>
+          <tr><td>YouTube Short</td><td>200,000</td><td>$2,000</td><td>$10</td></tr>
+          <tr><td>Instagram Reel</td><td>400,000</td><td>$8,000</td><td>$20</td></tr>
+          <tr><td>Instagram Stories (3 frames)</td><td>120,000</td><td>$3,000</td><td>$25</td></tr>
+          <tr><td>TikTok video</td><td>500,000</td><td>$5,000</td><td>$10</td></tr>
+          <tr class="tot"><td>Bundle</td><td>1,520,000</td><td>$33,000</td><td>$21.71</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="econ-note" style="margin-top:8px">Hypothetical numbers. Use each athlete's real 30 day averages and audience data from their account insights.</p>
+  </div>
+
+  <p class="srcs">CPM ranges are rough benchmarks and vary a lot by source and athlete. Sponsored CPMs: <a href="https://scoop.app/blog/influencer/marketing/creator-marketing-benchmarks-2026.html" target="_blank" rel="noopener">Scoop</a>, <a href="https://www.launchpointhq.com/blog/pricing-guide" target="_blank" rel="noopener">LaunchPoint</a>, <a href="https://www.kolect.ai/reports/influencer-cpm-benchmarks-2026" target="_blank" rel="noopener">Kolect</a>. Regular ad CPMs: <a href="https://prooflytics.io/blog/cpm-benchmarks-by-platform" target="_blank" rel="noopener">Prooflytics</a>.</p>
 </section>
 
 <section id="targets">
