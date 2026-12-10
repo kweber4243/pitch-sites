@@ -179,7 +179,7 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 .verdict { background: var(--accent); color: var(--accent-ink); border-radius: 12px; padding: 16px 18px; margin-top: 14px; }
 .verdict p { margin: 0; }
 .talk { margin: 14px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; }
-@media (max-width: 760px) { .dgrid { grid-template-columns: 1fr; } .metrics li { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 760px) { .dgrid { grid-template-columns: minmax(0, 1fr); } .metrics li { grid-template-columns: 1fr; gap: 2px; } }
 
 /* budget owners */
 .owners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -222,6 +222,19 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 .srcs { font-size: .82rem; color: var(--muted); margin: 14px 0 0; }
 .srcs a { color: var(--accent); }
 @media (max-width: 760px) { .assets, .leads { grid-template-columns: 1fr; } .kit th, .kit td { padding: 8px 4px; font-size: .85rem; } }
+
+/* planning sheet */
+.dcol, .sheet { min-width: 0; }
+.plan .setup { margin: 0 0 10px; font-size: .92rem; }
+.plan .scroll { overflow-x: auto; }
+.sheet table.grid th { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 4px 0 6px 10px; font-weight: 800; vertical-align: bottom; }
+.sheet table.grid th:first-child { text-align: left; padding-left: 0; }
+.sheet table.grid td { text-align: right; padding-left: 10px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet table.grid td:first-child { text-align: left; padding-left: 0; font-weight: 400; white-space: normal; }
+.sheet table.grid tr:first-child td { border-top: 1px solid var(--line); }
+.sheet table.grid tr.tot td { font-weight: 800; border-top: 2px solid var(--ink); }
+.sheet table.cmp td { white-space: normal; }
+.sheet table.cmp td:not(:first-child) { width: 30%; }
 
 /* cold email */
 .email { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
@@ -266,15 +279,38 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
         <li><b>Engagement</b><span>Average views, engagement rate, video completion, clicks and conversions from past campaigns, so they know fans actually watch and act.</span></li>
         <li><b>Case studies</b><span>Results from past brand deals in the same category.</span></li>
       </ul>
-      <div class="sheet">
-        <h4>Sample planning sheet · 4 athletes, 8 posts</h4>
-        <table>
-          <tr><td>Audience in client's target (men 18 to 34)</td><td>68%</td></tr>
-          <tr><td>Estimated impressions</td><td>10,000,000</td></tr>
-          <tr><td>Price</td><td>$200,000</td></tr>
-          <tr><td>CPM, organic posts</td><td>$20</td></tr>
-          <tr><td>CPM with ad rights ($300K, 25M impressions)</td><td>$12</td></tr>
-        </table>
+      <div class="sheet plan">
+        <h4>Sample planning sheet</h4>
+        <p class="setup">A beverage client wants to reach <b>men 18 to 34</b>. The rep firm offers <b>4 athletes, 2 posts each, at $25,000 per post</b>: 8 posts for $200,000.</p>
+        <div class="scroll">
+          <table class="grid">
+            <thead><tr><th>Athlete</th><th>Fans</th><th>In target</th><th>Est. impressions</th><th>Est. CPM</th></tr></thead>
+            <tbody>
+              <tr><td>A · NFL receiver</td><td>3.2M</td><td>72%</td><td>3.0M</td><td>$16.67</td></tr>
+              <tr><td>B · NBA guard</td><td>2.6M</td><td>70%</td><td>2.6M</td><td>$19.23</td></tr>
+              <tr><td>C · College QB</td><td>1.8M</td><td>66%</td><td>2.4M</td><td>$20.83</td></tr>
+              <tr><td>D · MLB pitcher</td><td>1.4M</td><td>61%</td><td>2.0M</td><td>$25.00</td></tr>
+              <tr class="tot"><td>Package</td><td>9.0M</td><td>68%</td><td>10.0M</td><td>$20.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="setup" style="margin-top:12px">Then show two ways to buy it:</p>
+        <div class="scroll">
+          <table class="grid cmp">
+            <thead><tr><th></th><th>Posts only</th><th>Posts + ad rights</th></tr></thead>
+            <tbody>
+              <tr><td>Who sees it</td><td>Fans who follow the athletes</td><td>Fans, plus people the agency targets</td></tr>
+              <tr><td>Price</td><td>$200,000</td><td>$300,000</td></tr>
+              <tr><td>Est. impressions</td><td>10M</td><td>25M</td></tr>
+              <tr><td>Share in client's target</td><td>68%</td><td>80%</td></tr>
+              <tr><td>Est. impressions in target</td><td>6.8M</td><td>20M</td></tr>
+              <tr class="tot"><td>Est. CPM</td><td>$20.00</td><td>$12.00</td></tr>
+              <tr><td>Est. CPM, in target only</td><td>$29.41</td><td>$15.00</td></tr>
+              <tr><td>Regular Instagram ads, for comparison</td><td>$8 to $14</td><td>$8 to $14</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="econ-note" style="margin-top:8px">Hypothetical numbers. Ad rights add $100,000 (50% of the post price) so the agency can run the posts as paid ads and target the client's audience, which is why the share in target goes up.</p>
       </div>
     </div>
 
