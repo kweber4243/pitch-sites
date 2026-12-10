@@ -236,6 +236,12 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
 .sheet table.cmp td { white-space: normal; }
 .sheet table.cmp td:not(:first-child) { width: 30%; }
 
+.asset .cpms:has(.cpm:only-child) { grid-template-columns: 1fr; }
+.ytex .setup { margin: 0 0 8px; font-size: .9rem; color: var(--ink); }
+.ytex table tr.tot td { font-weight: 800; border-top: 2px solid var(--ink); }
+.ytex table td:first-child { font-weight: 400; }
+.track { margin: 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: .88rem; line-height: 1.45; }
+
 /* cold email */
 .email { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
 .subjects { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
@@ -345,9 +351,26 @@ footer p { margin: 0; color: var(--muted); max-width: 62ch; }
       <p>A 60 to 90 second brand segment inside the athlete's YouTube video, or a full sponsored video. Views keep coming for months through search and recommendations.</p>
       <div class="cpms">
         <div class="cpm"><small>Sponsored CPM</small><b>$18 to $45</b></div>
-        <div class="cpm"><small>Regular ads</small><b>$5 to $15</b></div>
       </div>
       <p>Highest priced asset because people watch longer and trust the host. Big creator studies measure even higher, around $74 on average.</p>
+      <div class="sheet ytex">
+        <h4>Example: offseason workout series</h4>
+        <p class="setup">A beverage brand sponsors a 3 episode offseason workout series on the athlete's YouTube channel.</p>
+        <table>
+          <tr><td>Episodes</td><td>3</td></tr>
+          <tr><td>Est. views per episode</td><td>1,000,000</td></tr>
+          <tr><td>Est. total views</td><td>3,000,000</td></tr>
+          <tr><td>Sponsored CPM</td><td>$30</td></tr>
+          <tr class="tot"><td>Est. cost: 3M views ÷ 1,000 × $30</td><td>$90,000</td></tr>
+        </table>
+        <h4 style="margin-top:12px">How results are tracked</h4>
+        <ul class="track">
+          <li><b>Total views.</b> YouTube counts a view when someone actually watches, not when the video scrolls past in a feed. Each view is a real chance to see the brand, so 3M views works like 3M impressions. Report at 30 and 90 days, since views keep growing.</li>
+          <li><b>Average view duration.</b> Shows fans watched the part with the brand in it.</li>
+          <li><b>Promo code sales.</b> A code said in each episode and pinned in the description. Every order with the code is a sale the series drove.</li>
+          <li><b>Link clicks</b> from the description to the brand's site.</li>
+        </ul>
+      </div>
       <span class="leadto">Lead with it: independent media agencies</span>
     </div>
     <div class="asset">
