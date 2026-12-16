@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Athlete podcast package</title>
+<meta name="description" content="One sheet for selling athlete podcasts to advertisers as one buy across audio, YouTube and social clips, and how to pitch it to brands and media buying agencies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Manrope:wght@400;600;700;800&amp;display=swap">
+<style>
+:root {
+  --bg:#f5f3ee; --surface:#ffffff; --surface-2:#efece4; --ink:#121212; --muted:#5d5a52;
+  --line:#dcd7cb; --accent:#c2410c; --accent-ink:#ffffff; --tag:#fbe8dc;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0f0e0c; --surface:#181715; --surface-2:#1f1d1a; --ink:#f1eee8; --muted:#a6a196;
+    --line:#2d2a25; --accent:#fb923c; --accent-ink:#1a0d03; --tag:#2b1a0e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0f0e0c; --surface:#181715; --surface-2:#1f1d1a; --ink:#f1eee8; --muted:#a6a196;
+  --line:#2d2a25; --accent:#fb923c; --accent-ink:#1a0d03; --tag:#2b1a0e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 "Manrope", system-ui, sans-serif; overflow-x: hidden; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+.eyebrow { font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; color: var(--accent); margin: 0 0 14px; }
+header.hero { padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+h1 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.5rem, 8vw, 4.8rem); line-height: .95; margin: 0 0 18px; }
+h1 span { color: var(--accent); }
+.lede { font-size: clamp(1.05rem, 2.2vw, 1.22rem); max-width: 62ch; margin: 0; color: var(--muted); }
+.lede strong { color: var(--ink); }
+section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1; margin: 0 0 10px; }
+.sub { color: var(--muted); margin: 0 0 22px; max-width: 66ch; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 760px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.stat b { font-family: "Anton", Impact, sans-serif; font-weight: 400; font-size: 2.3rem; line-height: 1; color: var(--accent); display: block; margin-bottom: 6px; }
+.stat p { margin: 0 0 8px; }
+.stat small { color: var(--muted); font-size: .8rem; }
+.stat small a { color: inherit; }
+.screen .tag { display: inline-block; background: var(--tag); color: var(--accent); font-weight: 800; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+.screen h3 { margin: 0 0 6px; font-size: 1.15rem; }
+.screen p { margin: 0 0 10px; color: var(--muted); }
+.screen ul { margin: 0; padding-left: 18px; }
+.screen li { margin: 2px 0; }
+.plus { margin-top: 14px; background: var(--ink); color: var(--bg); border-radius: 14px; padding: 18px 20px; }
+.plus b { color: inherit; font-weight: 800; }
+.plus p { margin: 0; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: .95rem; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--surface-2); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td.num { font-weight: 800; white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+.note { font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
+.pitch h3 { margin: 0 0 4px; font-size: 1.2rem; }
+.pitch .who { color: var(--muted); margin: 0 0 12px; font-size: .92rem; }
+.pitch ol { margin: 0; padding-left: 20px; }
+.pitch li { margin: 6px 0; }
+.pitch .line { margin: 14px 0 0; padding: 12px 14px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 6px; font-style: italic; }
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: stretch; }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.flow .node b { display: block; }
+.flow .node small { color: var(--muted); display: block; line-height: 1.4; margin-top: 2px; }
+.flow .arrow { align-self: center; color: var(--accent); font-weight: 800; font-size: 1.4rem; }
+@media (max-width: 720px) { .flow { grid-template-columns: 1fr; } .flow .arrow { transform: rotate(90deg); justify-self: center; line-height: 1; } }
+footer { padding: 44px 0 64px; }
+footer p { max-width: 62ch; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+.contact a { background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800; padding: 10px 16px; border-radius: 999px; }
+.contact a.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.contact span { color: var(--muted); }
+@media print { header.hero { padding-top: 20px; } section { padding: 20px 0; } .contact a { border: 1px solid #000; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Prepared by Kevin Weber · Advertiser one sheet</p>
+  <h1>One show. Three screens. <span>One buy.</span></h1>
+  <p class="lede">Athlete podcasts already reach fans on <strong>audio, YouTube and social clips</strong>, but most sell each one separately, one ad read at a time. Selling all three as one yearly partnership is how a new show like TBPN went from about $5M to a reported $30M+ in ad revenue in a year.</p>
+</header>
+
+<section>
+  <h2>Why now</h2>
+  <p class="sub">Brands are already spending here. The money goes to shows that make it easy to buy.</p>
+  <div class="grid3">
+    <div class="card stat">
+      <b>$5M to $30M+</b>
+      <p>TBPN ad revenue, 2025 to 2026 (company reported). It sold only year long, one sponsor per category deals, with sponsors built into the set and the show.</p>
+      <small><a href="https://www.inc.com/victoria-watters/tbpn-loved-advertising-so-much-it-built-sponsors-into-the-show-openai-bought-the-whole-thing/91383773" target="_blank" rel="noopener">Inc., 2026</a> · <a href="https://www.netinfluencer.com/creator-led-tech-show-tbpn-nearly-sells-out-2026-ad-inventory-with-annual-sponsorship-model/" target="_blank" rel="noopener">Net Influencer</a></small>
+    </div>
+    <div class="card stat">
+      <b>$2.9B</b>
+      <p>US podcast ad revenue in 2025, and still growing by double digits.</p>
+      <small><a href="https://www.emarketer.com/insights/the-podcast-industry-report-statistics/" target="_blank" rel="noopener">IAB and PwC, via eMarketer</a></small>
+    </div>
+    <div class="card stat">
+      <b>88%</b>
+      <p>of weekly podcast listeners already watch shows on video platforms. The audience is on YouTube and social, not just audio.</p>
+      <small><a href="https://ppc.land/podcasts-to-take-48-of-us-digital-audio-ad-spend-by-2030-vab-report-shows/" target="_blank" rel="noopener">VAB report</a></small>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>What the brand gets</h2>
+  <p class="sub">Every episode becomes ad space in three places. Sell them together.</p>
+  <div class="grid3">
+    <div class="card screen">
+      <span class="tag">Audio</span>
+      <h3>The podcast</h3>
+      <p>Host read ads in every episode, in the athlete's own voice.</p>
+      <ul><li>Pre roll and mid roll reads</li><li>Promo code or link for tracking</li></ul>
+    </div>
+    <div class="card screen">
+      <span class="tag">YouTube</span>
+      <h3>The full episode</h3>
+      <p>The brand lives on set and inside the show, not just in an ad break.</p>
+      <ul><li>Logo on set and on what hosts wear</li><li>A named segment ("the ___ Play of the Week")</li><li>Product on the desk</li></ul>
+    </div>
+    <div class="card screen">
+      <span class="tag">Social</span>
+      <h3>The clips</h3>
+      <p>The best moments cut for Instagram, TikTok and X, with the brand in frame.</p>
+      <ul><li>Branded clips each week</li><li>Brand can boost them as paid ads from the athlete's account</li></ul>
+    </div>
+  </div>
+  <div class="plus"><p><b>The TBPN move:</b> sell it as a year long partnership with one brand per category (one beer, one bank, one sportsbook, one car). The brand gets to own the category, and the show gets steady money it can plan around.</p></div>
+</section>
+
+<section>
+  <h2>A sample yearly deal</h2>
+  <p class="sub">Hypothetical numbers for one athlete show with two episodes a week. Swap in a show's real numbers before sharing.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Screen</th><th>What runs</th><th>Views per year</th></tr></thead>
+    <tbody>
+      <tr><td>Audio</td><td>2 host reads per episode, about 100 episodes</td><td class="num">15M</td></tr>
+      <tr><td>YouTube</td><td>Brand on set and a named segment in every episode</td><td class="num">30M</td></tr>
+      <tr><td>Social clips</td><td>About 10 branded clips a week, some boosted by the brand</td><td class="num">55M</td></tr>
+      <tr><td><b>Total</b></td><td><b>Category partner for one year: $1.2M</b></td><td class="num">100M</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">That works out to about $12 per thousand views across all three screens. Sold one ad read at a time, the same show would likely capture only the audio line.</p>
+</section>
+
+<section>
+  <h2>How to pitch it</h2>
+  <p class="sub">Start with the brand. Then get into the plan at its agency. Most agency deals start on the brand side first.</p>
+  <div class="flow" aria-label="Sales path">
+    <div class="node"><b>1. Win the brand</b><small>Sell the category and the athlete to the brand's marketing team.</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><b>2. Get on the agency plan</b><small>The brand sends you to its agency. Speak their language and it renews.</small></div>
+    <div class="arrow" aria-hidden="true">→</div>
+    <div class="node"><b>3. Sell the slate</b><small>Package several athlete shows so agencies can buy them like TV.</small></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card pitch">
+      <h3>To brands</h3>
+      <p class="who">Marketing and sponsorship leads</p>
+      <ol>
+        <li><b>Own a category for a year,</b> not one ad read. Competitors stay out.</li>
+        <li><b>The athlete is the voice.</b> Fans trust them more than a normal ad.</li>
+        <li><b>Built into the show,</b> on set, in a segment and in the clips that travel.</li>
+        <li><b>Easy to measure,</b> with promo codes, links and a brand lift study.</li>
+      </ol>
+      <p class="line">"Own [category] with [athlete]'s fans for a full season: in their ears, on their TV and in their feeds."</p>
+    </div>
+    <div class="card pitch">
+      <h3>To media buying agencies</h3>
+      <p class="who">Holding company and independent agencies (Publicis, WPP, PMG, Crossmedia)</p>
+      <ol>
+        <li><b>Audience data first:</b> age, gender, region and interests for each screen.</li>
+        <li><b>Price it like media:</b> views and cost per thousand by screen, so it fits next to their other buys.</li>
+        <li><b>Plug into budgets they already have:</b> YouTube and paid social money, not a new sponsorship line.</li>
+        <li><b>Prove it worked:</b> a recap after each flight with views, clicks and lift, so it renews.</li>
+      </ol>
+      <p class="line">"100M views across audio, YouTube and social, sports fans 18 to 34, at about $12 per thousand."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>Let's build it</h2>
+  <p>I spent about five years building the digital ads business at Genius Sports from zero, selling sports audience data and media to brands and their agencies, from Publicis and WPP to independents like PMG and Crossmedia. I'd love to help athlete shows package and sell this way. If this is interesting to you, let's connect!</p>
+  <div class="contact">
+    <a href="mailto:kweber4243@gmail.com?subject=Athlete%20podcast%20package">Email Kevin</a>
+    <a class="ghost" href="https://www.linkedin.com/in/kevin-weber-039381118/" target="_blank" rel="noopener">LinkedIn</a>
+    <span>Kevin Weber · (518) 469-5278</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
